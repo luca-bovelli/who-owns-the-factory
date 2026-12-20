@@ -219,7 +219,7 @@ body.speaking{overflow:auto;background:var(--paper)}
  .poster{height:min(55%,105em);width:100%;overflow:hidden}
  .sun{width:min(86em,47vh);right:1em}
  .portrait{right:4em;height:98%;bottom:-10%}
- .works{width:108%;bottom:-15%;right:-6%}
+ .works{width:min(108%,58dvh);bottom:-17%;right:-6%}
  .poster:before{width:120%;height:18%;bottom:-16%}
  .photo,.crisis .photo,.soviet .photo,.close .photo,.erhard .photo,.sweden .photo,.party .photo,.limit .photo,.plate,.owen .plate,.machine,.bookart{width:100%;height:auto;flex:1 0 43em;position:relative;inset:auto;order:3;clip-path:none;transform:none}
  section:not([hidden]):not(.cover){display:flex;flex-direction:column;justify-content:flex-start}
@@ -255,12 +255,24 @@ body.speaking{overflow:auto;background:var(--paper)}
  blockquote{font-size:7em}
  .classes,.ownership{padding-top:17em!important}
  .classes .crowd,.ownership .panorama{width:calc(100% + 12em);align-self:flex-start;margin-left:-6em}
- .bread .cols,.bread .bottom{margin-top:4em}
+ .bread .cols{margin-top:4em}
  .bread .bottom{margin-top:1em}
  .table-wrap{overflow:auto;margin-top:6em;min-height:66%;touch-action:pan-x pan-y}
  table{width:1020px;font-size:15px}
  th:first-child{position:sticky;left:0;background:var(--paper)}
  .skip{font-size:3.4em}
+}
+@media screen and (min-aspect-ratio: 63/100) and (max-aspect-ratio: 11/10){
+ section{font-size:min(1vw,.63dvh)}
+ .cover .copy{top:12%}
+ .cover h1{font-size:9dvh}
+ .cover p{font-size:2.55dvh}
+ .cover .portrait{right:7em}
+ .godesberg .year{margin-top:12dvh}
+ section p,.copy p,.limit .copy p+p,.china .copy p,.engine .pair p,.close p,.stages .cols p,.bread .cols p,.value>.cols p,.bottom{font-size:clamp(16px,2.25dvh,28px)}
+ .classes .crowd,.ownership .panorama{height:31em}
+ .stages .cols p,.bread .cols p{margin-top:.55em}
+ .table-wrap{min-height:0}
 }
 @media (max-height:530px) and (orientation:landscape){
  :root{--nav:38px}

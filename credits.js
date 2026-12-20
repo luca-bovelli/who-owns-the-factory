@@ -75,7 +75,7 @@ const credits = {
     "Eric Koch for Anefo, Ludwig Erhard (1964)",
     "https://commons.wikimedia.org/wiki/File:Einde_bezoek_bondskanselier_dr_Ludwig_Erhard_en_gaf_persconferentie_in_het_Haag%2C_Bestanddeelnr_916-1330_%28cropped%29.jpg",
     "CC0",
-    "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
   ],
   "sweden": [
     "kaimar, Vasabron, Stockholm (2006)",
