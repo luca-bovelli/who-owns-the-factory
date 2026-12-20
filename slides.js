@@ -1,246 +1,305 @@
-// Each entry holds the visible slide, speaking cues, and the keys for its sources.
-const slides = [];
-function slide(section, title, layout, body, cues, refs) {
-  slides.push({section,title,layout,body,cues,refs:refs.split(' ')});
-}
-const pic = (key,alt,cl='') => `<img draggable="false" class="${cl}" src="assets/${key}.webp" data-credit="${key}" alt="${alt}">`;
-const tag = t => `<div class="tag">${t}</div>`;
-const pair = (head,text) => `<div class="pair"><h3>${head}</h3><p>${text}</p></div>`;
-const correction = i => tag('Myth check 0'+i);
-const red = t => `<em>${t}</em>`;
+'use strict';
 
-slide('Political economy','Who owns the factory?', 'cover', `
-  <div class="poster"><div class="sun"></div>
-  ${pic('marx','Portrait of Karl Marx','portrait')}
-  ${pic('works','Industrial mills and chimneys','works')}</div>
-  <div class="copy">
-    <h1>Who owns<br>the factory<em>?</em></h1>
-    <p>Marxism, socialism, communism<br>and the modern market economy</p>
-  </div>`,[
-  'Imagine you work in a textile mill. On Monday you get a shorter shift. On Tuesday you get free healthcare. On Wednesday you and your coworkers take ownership of the mill. Which day changed who was in charge?',
-  'Keep that factory in mind. It will help us separate what Marx thought was wrong with capitalism from what different movements wanted to do about it.'
+// Each item is a complete stop in the talk. Identical elements in consecutive
+// stops stay mounted. CSS moves the shared artwork and updates the diagrams.
+const slides = [];
+function slide(section, title, scene, state, parts, cues, refs) {
+  slides.push({ section, title, scene, state, parts, cues, refs: refs.split(' ') });
+}
+const picture = (key, alt='') =>
+  `<img draggable="false" src="assets/${key}.webp" data-credit="${key}" alt="${alt}">`;
+const factory = {
+  sun: '', works: picture('works','A factory with rows of tall chimneys')
+};
+const coverArt = {
+  ...factory, stripe: '', portrait: picture('marx','Karl Marx')
+};
+const answer = (first, second) => ({
+  explanation: `<p>${first}</p>${second ? '<p>'+second+'</p>' : ''}`
+});
+const shift = {
+  exhibit:picture('looms','Weavers working at power looms in an 1835 engraving'),
+  hours: `<div class="track">
+    <div class="earned"></div><div class="surplus"></div>
+    <div class="ticks"></div></div>
+    <div class="scale">${Array.from({length:13},(_,i)=>'<span>'+i+'</span>').join('')}</div>`
+};
+const wages = {
+  ...shift, firstHalf: '<b>6 hours</b>To cover the wage'
+};
+const work = 'Work and wages';
+
+slide('Political economy','Who owns the factory?', 'cover','opening',{
+  ...coverArt,
+  opening: '<h1>Who owns<br>the factory<em>?</em></h1><p>Marxism, socialism, communism<br>and the modern market economy</p>'
+},[
+  'Imagine you work in a textile mill. Your union wins a shorter shift. Later, the government gives everyone healthcare. Eventually, you and your coworkers buy the mill together. Which of those changes made you an owner?',
+  'Each of those changes could improve your life. They give you very different kinds of power. Let’s start with the one you would notice at the end of a long shift.'
 ], 'marx social');
 
-slide('The industrial roots','The 12-hour limit','limit',`
-  <div class="photo">${pic('looms','Weavers and power looms in an 1835 engraving')}</div>
-  <div class="copy">${tag('Britain, 1833')}
-  <h2><em>12</em> hours</h2>
-  <p>That was the legal daily limit for factory workers aged <b>13 to 18</b> in textile mills covered by the new Factory Act.</p>
-  <p>Parliament sent just four inspectors to enforce the rules across some 4,000 mills.</p></div>`,[
-  'Twelve hours sounds like a punishing day. In 1833 it counted as a reform. The law also restricted younger children’s hours and required some schooling. Many mills evaded the rules.',
-  'By the 1840s, mechanized production could turn out astonishing amounts of cloth. Who could decide whether a faster loom meant more fabric or a shorter working day?'
+slide(work,'The 12-hour day','mill','day',{
+  ...shift, caption: 'Hours worked',
+  ...answer(
+    'In 1833, Britain limited teenagers’ shifts in many textile mills to <b>12 hours a day</b>. For many, this was a cut.',
+    'Now suppose the weavers ask to go home two hours earlier, for the same pay.')
+},[
+  'Twelve hours was an upper limit for 13- to 18-year-olds in the mills the law covered. Younger children had shorter limits. Four inspectors covered some 4,000 mills. Many employers evaded the law.',
+  'Picture the mill at the end of the tenth hour. The weaver wants to go home. The owner has orders to fill. Who gets to decide when the looms stop?'
 ], 'act hours');
 
-slide('The industrial roots','Who sets the working day?', 'classes',`
-  <h2>Who sets the working day?</h2>
-  <div class="cols">
-  ${pair('The bourgeoisie','Owners control the <b>means of production</b>. In a textile mill, that means the building, the looms and the raw cotton.')}
-  ${pair('The proletariat','Workers earn a wage by selling their <b>ability to work</b>. They can operate every loom in the mill and still have no say over its future.')}
-  </div>
-  ${pic('crowd','Factory workers leaving an industrial site around 1900','crowd')}`,[
-  'Marx singled out two positions in a relationship. Owning a coat or a few tools doesn’t make a weaver a capitalist. What matters here is who controls the resources other people need to earn a living.',
-  'There were also farmers, shopkeepers and many others. These two classes help explain one conflict at the heart of industrial capitalism. People were already testing ways to change it.'
-], 'manifesto property social');
+const analysisSection='Work and wages';
+slide(analysisSection,'The fight over hours','mill','conflict',{
+  ...shift, caption: 'Hours worked', contested: 'Disputed hours',
+  ...answer(
+    'Two extra hours mean more cloth for the owner and less time at home for the weavers.',
+    'Karl Marx saw <b>class struggle</b> here. The owners control the looms. The weavers depend on wages to live.')
+},[
+  'Marx called the owners of productive capital the bourgeoisie and the wage workers the proletariat. The looms, cotton and building are the means of production. Owning a shirt is different from owning the mill that makes it.',
+  'When weaving moved from homes to expensive mills, control over work shifted. Marx argued that the way people produce goods shapes laws and politics. This is historical materialism.',
+  'The dispute over hours is an example of class struggle. And when workers have little say over the work itself or what becomes of their cloth, Marx calls that alienation. Why does the owner care so much about those final hours?'
+], 'manifesto property base alienation hours');
 
-slide('The industrial roots','Socialism predates Marx','owen redfield',`
-  <div class="copy">${correction(1)}
-  <h2>Socialism<br>predates Marx</h2>
-  <p>Robert Owen bought New Harmony, Indiana, in January 1825 to build a cooperative community. Karl Marx was six years old.</p>
-  </div><div class="plate">${pic('owen','An early vision of a cooperative settlement at New Harmony')}<span>A design for New Harmony</span></div>`,[
-  'Robert Owen wanted to demonstrate that a community could organize production cooperatively. In France, Charles Fourier imagined communities that would make work attractive. Henri de Saint-Simon wanted industry to serve society as a whole.',
-  'Marx and Engels admired their criticism of poverty. They doubted that even a successful model village would persuade owners to give up power. Engels called the alternative scientific socialism. He thought history could explain who had both the motive and the power to change production.'
-], 'harmony owen marx');
+slide(analysisSection,'Wages and surplus value','mill','twelve',{
+  ...wages, secondHalf:'<b>6 hours</b>Surplus value',
+  ...answer(
+    'Imagine a weaver creates enough value in <b>six hours</b> to cover a full day’s wage.',
+    'The owner keeps the value the weaver adds over the next six hours. Marx called this <b>surplus value</b>.')
+},[
+  'This is a simplified example from Marx’s theory. Each hour adds the same amount of new value. The day’s wage buys the worker’s time for the whole shift, and the employer pays the agreed amount.',
+  'We have already accounted for cotton and wear on the machinery. In Marx’s account, surplus value is the source of profit, rent and interest. It differs from the profit on a company’s accounts.',
+  'Keep the wage and the hourly output the same. What happens if the workers win their demand for a ten-hour day?'
+], 'value hours marx');
 
-slide('Marx’s diagnosis','The source code of a debate','book',`
-  <div class="bookart">${pic('capital','The 1867 title page of Das Kapital')}</div>
-  <div class="copy">${tag('Karl Marx, Capital, 1867')}
-  <h2>The source code<br>of a debate</h2>
-  <p>Marxism offers a theory of how capitalism works and why workers might overturn it.</p>
-  <p>Marx left many details of the next economy open. His readers could share a diagnosis and still disagree about what to build.</p></div>`,[
-  'Think of source code that different groups can read and modify. The analogy describes debates among people influenced by Marx. Socialism has older and independent traditions, and Marx himself was a communist.',
-  'Capital spends hundreds of pages on matters like wages and the working day. It gives future mill workers far less direction about how to set production targets. Let’s see what the diagnosis does explain.'
-], 'marx value gotha');
+slide(analysisSection,'The 10-hour day','mill','ten',{
+  ...wages, secondHalf:'<b>4 hours</b>Surplus value',
+  ...answer(
+    'The weavers win a shorter day at the same wage. The owner now gets <b>four hours</b> of surplus instead of six.',
+    'The owner still controls the mill. A faster loom could make up for the lost hours.')
+},[
+  'The first six hours stay exactly where they were. Only the red part shrinks. It loses a third of its length. This is why a change to the working day can be so contentious.',
+  'The workers have gained time. The owner still decides what to do with the mill and could buy a machine that produces more cloth per hour.'
+], 'hours value');
 
-slide('Marx’s diagnosis','Power in the mill','engine',`
-  <div class="copy"><h2>Power in<br>the mill</h2>
-  ${pair('Historical materialism','Moving weaving from homes to costly mills put owners in a stronger position. Marx argued that the way people produce goods shapes laws and politics.')}
-  ${pair('Class struggle','Owners could run the looms longer to earn more. Workers could organize to demand shorter hours. That conflict helped change the law.')}</div>
-  <div class="machine">${pic('engine','Technical engraving of a Boulton and Watt steam engine')}</div>`,[
-  'For Marx, property and production form the economic base. The legal and political institutions that grow around it are part of the superstructure. The 1833 law shows how politics can then reshape work.',
-  'The groups change across eras. A lord and a serf had different obligations from a mill owner and a wage earner. Marx saw conflicts over who controls production and its benefits as a force for historical change.',
-  'To see why one extra hour mattered to the owner, put a value on a day’s work.'
-], 'base manifesto hours act');
+slide(analysisSection,'When mills make too much','mill','many',{
+  exhibit:shift.exhibit,
+  ...answer(
+    'A faster loom cuts one mill’s costs. If every mill follows suit, the industry may make more cloth than it can sell. Marx called this <b>overproduction</b>.',
+    'Larger firms can buy up failing mills. Marx thought these crises would concentrate ownership and push workers to organize.')
+},[
+  'A shortage of paying customers can coexist with plenty of people who still need clothes. Marx called this overproduction. A mill might cut jobs even though its workers are more productive than ever.',
+  'This is much of what Marxism tries to explain. Who controls production? How do their decisions affect workers? Why can a growing economy be unstable?',
+  'Marx expected workers eventually to overturn capitalism. Even before he wrote about it, some people had tried to organize work differently.'
+], 'manifesto capital marx');
 
-slide('Marx’s diagnosis','Where does surplus value come from?', 'value',`
-  <h2>Where does surplus value come from?</h2>
-  <p>Imagine a 12-hour shift in Marx’s model. Each hour adds the same amount of value.</p>
-  <div class="ruler"><span>Start</span><span>6 hours</span><span>12 hours</span></div>
-  <div class="shift"><div>Necessary labour</div><div>Surplus labour</div></div>
-  <div class="cols"><p>In six hours, the worker creates value equal to the day’s wage.</p><p>The next six hours create <b>surplus value</b> that the owner keeps.</p></div>
-  <p class="bottom"><b>Alienation</b> describes the worker’s loss of control over how they work and what they make.</p>`,[
-  'The worker receives the agreed wage for the whole shift. The contract buys the use of their labour power for a day. In this example, six hours of work reproduce its value. That leaves six more hours for the owner.',
-  'The split is illustrative. Marx treats raw materials and wear on machines as existing value that passes into the cloth. Surplus value is the source of profit, interest and rent in his theory, so it differs from a firm’s net profit.',
-  'Now picture hundreds of owners, each trying to produce more cloth at lower cost.'
-], 'value hours alienation');
+const change = 'Social ownership';
+const ledger = (owner,sale,decision) => ({
+  exhibit:picture('spinning','Workers and machinery in a cotton mill'), labels: '<span>Who owns the mill?</span><span>How is cloth sold?</span><span></span>',
+  question:'Who sets pay?',
+  owner, sale, decision
+});
+const cooperative = ledger('The workers','On the market','The members together');
+const privateMill = ledger('Private shareholders','On the market','Managers and unions');
 
-slide('Marx’s diagnosis','When every mill produces more','crisis dark',`
-  <div class="photo">${pic('steel','A suspended ladle inside the Otis Steel Mill')}</div>
-  <div class="copy"><h2>When every mill<br>produces more</h2>
-  <p>One owner can gain an edge with a faster loom. If every mill does it, they may produce more cloth than buyers can afford.</p>
-  <p>Marx expected repeated crises to concentrate ownership and push workers to unite against capitalism.</p>
-  </div>`,[
-  'This is what overproduction means here. People may still need clothes, yet the mills can’t sell enough at a profit. The weakest firms close or sell out, and survivors acquire their equipment.',
-  'Marx thought capitalism would bring workers together and create the conditions for its own overthrow. That was a prediction. As wages and voting rights expanded in parts of Europe, some socialists questioned it.'
-], 'manifesto capital ed');
+slide(change,'Who should own the mill?','ownership','cooperative',{
+  ...cooperative,
+  ...answer(
+    '<b>Marx argued for common ownership.</b> If the weavers owned the mill, they could use faster looms to shorten their shifts.',
+    '<b>Socialism</b> means workers or the public control the main resources used to produce goods. A cooperative is one way to do that.')
+},[
+  'Marxism explains how control over production gives owners power. Social ownership was Marx’s answer to that problem. Here is one possible form, a worker cooperative. The mill can still compete with other mills for customers. A market answers how cloth gets sold. Ownership answers who has the final say over the enterprise.',
+  'One cooperative inside a capitalist economy does not make the entire economy socialist. The larger question is how widely that kind of control extends.'
+], 'social property');
 
-slide('The three forks','Where Marx’s readers disagreed','forks',`
-  <h2>Where Marx’s readers disagreed</h2>
-  <div class="tree">
-   <strong>Marx’s<br> critique</strong>
-   <div class="branches">
-   <a href="#10"><span>01</span>How can workers win power?</a>
-   <a href="#11"><span>02</span>What comes after capitalism?</a>
-   <a href="#13"><span>03</span>Should private ownership survive?</a>
-   </div>
-  </div>`,[
-  'These are three separate disputes. Two people might agree on elections and disagree about who should own the factory after the election.',
-  'Start with the argument over method. If workers can use their votes to reduce the working day, can they keep voting until they control the mill?'
-], 'rosa ed lenin social');
+slide(change,'Socialism before Marx','ownership','owen',{
+  ...cooperative, exhibit:picture('owen','Robert Owen’s proposed cooperative community'),
+  ...answer(
+    'In 1825, <b>Robert Owen</b> bought New Harmony, Indiana, to build a cooperative community. Karl Marx was six.',
+    'Owen hoped others would follow his example. Marx doubted that owners would give up power voluntarily.')
+},[
+  'The illustration shows a plan for a cooperative community. The three lines below it still describe our example mill. Owen was trying to change life across a whole community. Charles Fourier and Henri de Saint-Simon also proposed alternatives to industrial capitalism.',
+  'Marx and Engels shared their concern about poverty. They wanted to explain where workers might find the power to change who owned industry. Engels called their approach scientific socialism.',
+  'Marx spent much more time examining capitalism than describing the daily decisions of a future society. Socialists who agreed with him could still disagree about how to get there.'
+], 'harmony owen marx social');
 
-slide('Fork 01 / Method','Revolution or reform?', 'method',`
-  <h2>Revolution or reform?</h2>
-  <div class="cols">
-  <div>${pic('lenin','Vladimir Lenin')}<div>${tag('Vladimir Lenin')}<h3>Revolution</h3></div>
-  <p>Lenin argued that existing state institutions protected owners. Workers would need to overthrow that state and build their own.</p></div>
-  <div>${pic('bernstein','Eduard Bernstein')}<div>${tag('Eduard Bernstein')}<h3>Reform</h3></div>
-  <p>Bernstein saw workers gaining power through unions and the vote. He argued they could transform capitalism through democratic reforms.</p></div>
-  </div>`,[
-  'Lenin believed the ruling class would resist losing power by force. Marx called transitional working-class rule the dictatorship of the proletariat. Lenin’s party later claimed to exercise that power on workers’ behalf.',
-  'Rosa Luxemburg also thought a revolutionary break was necessary. She valued everyday reforms while arguing that winning them could never replace the struggle for power. Revolutionaries disagreed sharply about party rule.',
-  'Bernstein pointed to trade unions, cooperatives and parliamentary gains. He questioned both the prediction of an imminent collapse and the need to wait for one. But what would victory actually look like?'
-], 'lenin transition rosa ed');
+// The two alternatives stay in the header throughout the comparison.
+slide(change,'Revolution or reform?','debate','method',{
+  revolution:picture('lenin','Vladimir Lenin')+'<strong>Revolution</strong>',
+  reform:picture('bernstein','Eduard Bernstein')+'<strong>Reform</strong>',
+  left:'<b>Vladimir Lenin</b> believed the state would defend the owners. Workers would have to overthrow it and build a new government.',
+  right:'<b>Eduard Bernstein</b> saw workers winning shorter hours and the vote. He argued that unions and elected governments could gradually change who held power.'
+},[
+  'Both men sought socialism. Their immediate disagreement was over whether workers could use existing institutions to achieve it.',
+  'Lenin thought owners would resist by force. Marx used the phrase dictatorship of the proletariat for a period of working-class rule. Lenin’s party would later claim to exercise that authority on workers’ behalf.',
+  'Rosa Luxemburg also believed a revolution was necessary. She valued everyday reforms but doubted they could add up to socialism. Revolutionaries themselves disagreed over party power.',
+  'Suppose the revolution succeeds. What did Lenin expect to happen next?'
+], 'rosa ed lenin transition');
 
-slide('Fork 02 / Stages','Socialism and communism','stages dark',`
-  <h2>Socialism and communism</h2>
-  <p>Marx described two phases of communism in 1875. Lenin popularized these labels in 1917.</p>
-  <div class="cols">
-  <div>${tag('Lower phase')}<h3>Socialism</h3><p>Society owns the means of production. People draw goods according to their work, after setting aside a share for common needs.</p><b>Distribution by contribution</b></div>
-  <div>${tag('Higher phase')}<h3>Communism</h3><p>People can meet their needs without money. As classes disappear, the state loses its role as an instrument of class rule.</p><b>Distribution by need</b></div>
-  </div>`,[
-  'Both phases already involve common ownership. Personal belongings are a separate issue. The relevant difference is between the shirt you wear and the mill that produces shirts for profit.',
-  'Marx described labour certificates in the lower phase. Later socialist states used wages and money. In the higher ideal, people can draw what they need without money or certificates. Marx wrote, “From each according to his ability, to each according to his needs!”',
-  'Lenin still saw a role for public enforcement in the lower phase. The claim that the state would wither away concerns coercive class rule. People would still need to coordinate production. Many socialists use the word socialism more broadly.'
-], 'gotha transition lenin engels property');
+const phases='Socialism and communism';
+const phaseLabels = { rowNames: '<span>Ownership</span><span>Getting a shirt</span><span>The state</span>' };
+const lower = {
+  exhibit:picture('speech','Lenin addressing a crowd in Moscow, 1920'),
+  ...phaseLabels, leftName:'Socialism', leftOwner:'Society as a whole',
+  leftGoods:'Your share depends on the work you contribute.',
+  leftState:'Public authorities enforce the rules for sharing goods.'
+};
+const higher = {
+  rightName:'Communism', rightOwner:'Society as a whole',
+  rightGoods:'You get a shirt when you need one, without paying.',
+  rightState:'Class divisions disappear. The state withers away.'
+};
+slide(phases,'Lenin’s definition of socialism','comparison','lower',{
+  ...lower, rightName:'Capitalism',rightOwner:'Private shareholders',
+  rightGoods:'You spend your wages in a shop.', rightState:'The law protects private ownership of the mill.',
+  intro:'Marx described two phases of a society that owns its mills in common. Lenin called the first phase <b>socialism</b>. People would receive goods according to their work.',
+},[
+  'In his 1875 Critique of the Gotha Programme, Marx called both phases communist society. Lenin popularized this use of socialism for the lower phase in The State and Revolution in 1917. Many socialists use the word more broadly.',
+  'Society first sets aside resources for shared needs, including people who cannot work. Marx imagined certificates recording contributions. Later socialist governments used wages and money.',
+  'A person can still own the shirt they wear. Common ownership concerns the mills and equipment.'
+], 'gotha lenin property');
 
-slide('Fork 02 / Stages','A Communist Party can run a state','party redfield',`
-  <div class="copy">${correction(2)}<h2>Communist Party,<br>socialist state</h2>
-  <p>The Soviet Union had a Communist Party, a state and a wage system. Its leaders described their society as <b>socialist</b>.</p>
-  <p>No country has reached the classless, stateless society Marx envisioned.</p></div>
-  <div class="photo">${pic('speech','Lenin addressing a crowd in Moscow in 1920')}</div>`,[
-  'There are two legitimate uses of the same word. A historian can call the USSR a communist state to identify the party in power. A political theorist can ask whether it achieved higher communism. Those questions have different answers.',
-  'The full name was the Union of Soviet Socialist Republics. Its 1977 constitution treated communism as a future goal. The same distinction between party and destination helps make sense of Mao’s China and Cuba.',
-  'Other socialist movements began reconsidering the destination itself.'
-], 'ussr lenin gotha prc');
+slide(phases,'What changes under communism?','comparison','higher',{
+  ...lower,...higher, intro:'The mills already belong to everyone. Marx imagined a time when people could take what they <b>need</b>, regardless of how much work they can do.'
+},[
+  'Look at the first row. The ownership is identical. Now look at the shirt. Suppose two people have done the same amount of work but one has growing children. Their households need different amounts of clothing.',
+  'Marx wrote, “From each according to his ability, to each according to his needs!” With class divisions gone, a state enforcing one class’s power over another would no longer have a purpose. People would still need to coordinate production.'
+], 'gotha engels lenin');
 
-slide('Fork 03 / Ownership','Should the workers own the mill?', 'ownership',`
-  <h2>Should the workers own the mill?</h2>
-  <div class="cols">
-  ${pair('Democratic socialism','Use democracy to put productive assets under social control. Workers might own the mill together and still sell cloth on a market.')}
-  ${pair('Social democracy','Keep private firms and markets. Give workers bargaining power and use taxes to fund services available to everyone.')}
-  </div>
-  <div class="panorama">${pic('spinning','Rows of machines and workers in the Magnolia Cotton Mills')}</div>`,[
-  'Here is a useful modern distinction, though actual parties overlap and sometimes use both names. Both can campaign for shorter hours and universal healthcare.',
-  'Ask what happens after those reforms succeed. A democratic socialist might go on to transfer ownership to the workforce. A social democrat might be satisfied with a privately owned mill where the union negotiates pay and the community shares the gains.',
-  'A cooperative can compete with other mills. That is why markets and private ownership need separate questions.'
-], 'social democracy ed spd');
+slide(phases,'Was the Soviet Union communist?','comparison','ussr',{
+  ...phaseLabels,...higher, exhibit:lower.exhibit, intro:'A <b>Communist Party</b> ran a state it called socialist. Soviet leaders saw communism as a future goal. No country has reached Marx’s stateless ideal.',
+  leftName:'The Soviet Union',leftOwner:'Mainly the state',
+  leftGoods:'You spend your wages in a shop.',
+  leftState:'The party directs the economy through the state.'
+},[
+  'Historians often use communist to identify a ruling party. That makes sense when talking about Soviet politics. A different question is whether daily life matched the higher phase Marx described.',
+  'The full name was the Union of Soviet Socialist Republics. Its 1977 constitution treated communism as a goal. Party rule and a society without a state are clearly different things.',
+  'If time is short, skip to the reform argument. Otherwise, ask why the state gained power under a party that said it would eventually disappear.'
+], 'ussr loc gotha lenin');
 
-slide('Fork 03 / Ownership','The SPD’s turn at Bad Godesberg', 'godesberg',`
-  <div class="year">1959</div>
-  <div class="copy">${tag('Bad Godesberg, West Germany')}
-  <blockquote lang="de">“Wettbewerb soweit wie möglich – Planung soweit wie nötig!”</blockquote>
-  <p class="translation">“As much competition as possible, as much planning as necessary.”</p>
-  <p>Germany’s Social Democratic Party (SPD) endorsed competitive markets while keeping public ownership as a way to curb concentrated power.</p></div>`,[
-  'At Bad Godesberg the SPD widened its appeal beyond the industrial working class. Its programme still invoked democratic socialism and drew on several ethical traditions. It gave up the idea that a single economic doctrine had all the answers.',
-  'The German line appears on page 14. Notice how much turns on the word competition. The programme asked whether a handful of owners could dictate terms to everyone else.'
-], 'spd');
+const cases='The Soviet Union and China';
+const soviet = {
+  exhibit:picture('dam','Construction of the Dnieper hydroelectric station in 1931'),
+  rowNames:'<span>Ownership</span><span>Production</span><span>Political power</span>',
+  leftName:'The Soviet Union', leftOwner:'Mainly the state',
+  leftGoods:'State planners set production targets.', leftState:'One ruling party'
+};
+slide(cases,'Soviet state power under Stalin','comparison','soviet',{
+  ...soviet, rightName:higher.rightName,rightOwner:higher.rightOwner,
+  rightGoods:'People organize production around shared needs.',rightState:'No ruling class or coercive state',
+  intro:'Lenin’s party took power in 1917 in a largely rural Russia. Under Stalin, party officials controlled jobs, food and investment. The state grew <b>more powerful</b>.',
 
-slide('Fork 03 / Ownership','Is Sweden socialist?', 'sweden redfield',`
-  <div class="copy">${correction(3)}
-  <h2>Is Sweden<br>socialist?</h2>
-  <p>Sweden combines private firms like Spotify with collective bargaining and tax-funded healthcare.</p>
-  <p>A welfare state tells us <b>how people share risks</b>. Ownership tells us <b>who controls production</b>.</p></div>
-  <div class="photo">${pic('sweden','Vasabron and the Stockholm waterfront')}</div>`,[
-  'Under the ownership definition, Sweden is a mixed market economy with a large welfare state. Denmark and Norway also combine public services with private firms. The Nordic countries differ, especially in the extent of state ownership.',
-  'Return to the mill. If employees can see a doctor without worrying about the bill, they have more security. The shareholders can still own the mill. Germany arrived at a related combination by a different intellectual route.'
-], 'nordic welfare social spotify');
+},[
+  'Marx often drew on industrial Britain. Russia had important industrial centres but a largely rural population. Marx and Engels had also considered a Russian route through village communes, conditional on revolution elsewhere.',
+  'Lenin had argued for a disciplined vanguard of professional revolutionaries before 1917. The Bolsheviks seized power amid war. Under Stalin, forced industrialization, collectivization and repression deepened central control.',
+  'The party controlled appointments to key posts through the nomenklatura system. This made officials dependent on the party. Compare this with the expectation that the state would wither away.'
+], 'russia preface vanguard loc ussr');
+slide(cases,'China’s market reforms','comparison','china',{
+  ...soviet, exhibit:picture('china','Shanghai skyline'), rightName:'China after 1978',rightOwner:'The state and private firms',
+  rightGoods:'Firms respond to buyers as well as state policy.',rightState:'One ruling party',
+  intro:'After Mao’s collectivization, reforms under Deng Xiaoping allowed private firms and foreign investment. The Communist Party kept political control.'
+},[
+  'Mao made peasant mobilization central to the revolution. The Great Leap Forward pushed collectivization to disastrous extremes. The later Cultural Revolution was a separate struggle over politics and authority.',
+  'Reform began in the countryside. Households gained greater control of production. Foreign trade and stock markets later expanded. The state retained control of strategic industries.',
+  'China calls this a socialist market economy. Some analysts call it state capitalism. Compare the rows. One-party rule can persist under very different systems of ownership and exchange.'
+], 'mao great china prc loc');
 
-slide('Modern market economies','Erhard’s social market economy', 'erhard',`
-  <div class="photo">${pic('erhard','Portrait of Ludwig Erhard in 1964')}</div>
-  <div class="copy">${tag('Ludwig Erhard, West Germany')}
-  <h2 lang="de">Soziale<br>Marktwirtschaft</h2>
-  <p>Erhard saw competition as a way to spread prosperity. Firms that compete for customers have a reason to cut prices.</p>
-  <p>That requires a strong referee. The state must prevent cartels, protect property and keep money stable.</p></div>`,[
-  'Ordoliberals such as Walter Eucken worried about two ways to lose economic freedom. A cartel could dictate prices, and a government could direct production. Their experience of industrial concentration and Nazi controls shaped the rules they wanted after the war.',
-  'Alfred Müller-Armack coined the term social market economy. Ludwig Erhard championed it in postwar West Germany under the banner Wohlstand für alle, prosperity for all.',
-  'Ordnungspolitik means shaping the rules within which firms act. Subsidiarity favours help close to the person where possible. Market conformity means designing support that preserves price signals. Both leave room for a social safety net.'
+const reform='Reform and ownership';
+slide(reform,'Democratic socialism','ownership','workers',{
+  ...cooperative,
+  ...answer(
+    'Bernstein’s alternative was to win power through elections and unions. Democratic socialists would use it to put firms under <b>worker or public control</b>.',
+    'A government could help weavers buy the mill together. They could still compete for customers.')
+},[
+  'Return to the other answer to our original dispute. Instead of seizing the state, workers win elections. Think back to the cooperative we saw earlier. Its members could hire a manager, vote to replace the manager and decide what to do with the surplus.',
+  'Democratic socialists differ over the balance between cooperatives, public ownership and planning. What unites them here is the aim of extending democratic control into the economy.',
+  'Suppose the workers get a different offer. They could win a union contract, better pay and guaranteed healthcare while the shareholders keep the mill. Would that be enough?'
+], 'social ed democracy');
+
+slide(reform,'Social democracy','ownership','bargain',{
+  ...privateMill,
+  ...answer(
+    'Social democrats accept <b>private ownership</b>. Workers can bargain for better pay while shareholders keep the mill.',
+    'Taxes can fund healthcare and education for everyone. Does that make a country socialist?')
+},[
+  'Notice which lines changed. In this version the original shareholders keep their shares. The union now negotiates with management. The mill still sells its cloth on the same market.',
+  'In everyday politics these movements overlap. Both can campaign for universal healthcare. A useful way to distinguish their goals is to ask whether they would still want to change ownership once those reforms succeed.'
+], 'democracy social spd');
+
+slide(reform,'Is Sweden socialist?','ownership','sweden',{
+  ...privateMill,
+  question:'Who funds healthcare?',
+  decision:'Taxpayers', exhibit:picture('sweden','Stockholm waterfront'),
+  ...answer(
+    'Sweden combines tax-funded healthcare and strong unions with private firms such as Spotify.',
+    'It has a <b>mixed market economy</b>. Sharing healthcare costs leaves the ownership of firms unchanged.')
+},[
+  'The mill is still our example. Imagine its employees getting medical treatment through the public system. They have more security if they fall ill. Their employer has exactly the same shareholders as before.',
+  'Denmark and Norway also combine public services with private firms. The Nordic countries differ in how much the state owns. Large welfare budgets alone cannot tell you who controls production.'
+], 'nordic welfare spotify social');
+
+const germany='Germany’s market economy';
+slide(germany,'The SPD embraces markets','ownership','spd',{
+  ...privateMill, sale:'Firms compete on price', exhibit:picture('looms','A textile mill'), date:'1959',
+  ...answer(
+    'In 1959, Germany’s Social Democratic Party (SPD) endorsed competition as a way to limit corporate power. Where it failed, public ownership remained an option.',
+    '“As much competition as possible, as much planning as necessary.”'),
+  citation:'SPD programme, Bad Godesberg, 1959'
+},[
+  'The SPD broadened its appeal beyond industrial workers. Its Bad Godesberg programme supported markets where competition was real, alongside bargaining rights and a fairer distribution of wealth.',
+  'The German text on page 14 reads “Wettbewerb soweit wie möglich – Planung soweit wie nötig!” The English wording here is a translation.',
+  'This brought the SPD closer to an idea West Germany’s economics minister, Ludwig Erhard, had already championed. He arrived there from a different direction.'
+], 'spd democracy');
+
+slide(germany,'The social market economy','ownership','erhard',{
+  ...privateMill, sale:'Firms must compete',
+  ...answer(
+    'Ludwig Erhard believed competition would make goods cheaper. If mills fixed prices together, customers would lose that benefit.',
+    'In his <b>social market economy</b> (Soziale Marktwirtschaft), the state enforces competition and provides a safety net.'),
+  exhibit:picture('erhard','Ludwig Erhard'),
+  book:'<strong lang="de">Wohlstand<br>für alle</strong><span>Prosperity for all</span><small>Ludwig Erhard, 1957</small>'
+},[
+  'The German term is Soziale Marktwirtschaft. Alfred Müller-Armack coined it. Ludwig Erhard made it central to postwar economic policy. He described the goal as Wohlstand für alle, prosperity for all.',
+  'Ordoliberals such as Walter Eucken worried about both private cartels and state control over production. They wanted the state to protect the conditions for open competition. Germans call that Ordnungspolitik.',
+  'Subsidiarity favours help close to the person where possible. Market conformity means arranging support in ways that preserve price incentives. What if prices fall and a family still can’t afford a shirt?'
 ], 'kas erhard');
 
-slide('Modern market economies','What if bread costs too much?', 'bread',`
-  <h2>What if bread costs too much?</h2>
-  <p>Imagine a town where a few bakeries dominate sales and families struggle to afford a loaf.</p>
-  <div class="cols">
-  <div>${tag('Erhard’s social market economy')}<h3>Can bakeries compete?</h3><p>Investigate price fixing. Make it easier for a new bakery to enter. Help households that still need support.</p></div>
-  <div>${tag('Social democracy')}<h3>Can families afford it?</h3><p>Even a competitive price may be out of reach. Strengthen wage bargaining and use taxes and benefits to raise household incomes.</p></div></div>
-  <p class="bottom">Modern Germany uses both approaches. The difference lies in which problem each tradition tackles first.</p>`,[
-  'Erhard starts from economic liberalism and asks what rules and protections make competition socially useful. Social democrats come from the labour movement and ask how far democracy should reshape the distribution of income and power.',
-  'These are emphases. Social democrats also oppose cartels. Christian democrats helped build social insurance. German workers can have a voice on supervisory boards without owning the company.',
-  'Economists distinguish rules for the market from direct action on the economic process, or Prozesspolitik. Active fiscal policy is one example. No party has a monopoly on either tool.'
-], 'spd kas erhard nordic');
+const policyLeft = 'Social democracy';
+const policyRight = 'Social market economy';
+slide(germany,'What if a shirt is still too expensive?','comparison','policy',{
+  exhibit:picture('mechanic','A worker adjusting a steam pump'), intro:'A shirt can cost too much because mills keep prices high or because a family earns too little. Germany tackles both problems.',
+  rowNames:'<span>First question</span><span>What could help?</span><span>What stays the same?</span>',
+  leftName:policyLeft, rightName:policyRight,
+  leftOwner:'Is the family earning enough?',rightOwner:'Are the mills fixing prices?',
+  leftGoods:'Strengthen wage bargaining or increase family benefits.',rightGoods:'Break up cartels and let new firms compete.',
+  leftState:'The mill can stay private.',rightState:'The mill can stay private.'
+},[
+  'A family can face both problems. Breaking a cartel may make shirts cheaper. A household that has lost an income may still need help.',
+  'Social democrats also oppose cartels. Supporters of the social market economy also support social protection. West Germany’s institutions reflect contributions from both traditions.',
+  'The SPD came from the labour movement. Its emphasis on bargaining and redistribution helps explain why a social democrat might look first at income. Erhard’s starting point was economic liberalism and effective competition.'
+], 'spd kas erhard democracy');
 
 const matrix = [
- ['Question','Marxism','Socialism','Communism','Social democracy','Social market economy'],
- ['Core idea','A critique of capitalism','Social control of production','Marx’s higher phase','Markets with broad social rights','Erhard’s competitive order'],
- ['Who owns capital?','Examines private ownership','Workers, communities or the public','Everyone in common','Mostly private owners','Mostly private owners'],
- ['Allocation','Explains markets and crises','Planning or markets','By need, without money','Markets and public services','Competitive prices'],
- ['What does the state do?','Often protects the ruling class','Varies from oversight to planning','The state withers away','Regulates and redistributes','Prevents cartels and provides a safety net'],
- ['Guiding principle','Class conflict drives change','Collective control over investment','Each contributes by ability and receives by need','Share gains and risks','Prosperity through competition']
+  ['','Marxism','Socialism','Communism',policyLeft,policyRight],
+  ['Main idea','An explanation of capitalism','Social control of production','Marx’s higher phase','Markets with broad social rights','Erhard’s competitive order'],
+  ['Ownership','Asks who holds power','Workers or the public','Everyone in common','Mostly private','Mostly private'],
+  ['Distribution','Explains markets and crises','Markets or planning','By need, without money','Markets and public services','Competitive prices'],
+  ['The state','Often protects the ruling class','Its role varies by model','It withers away','Regulates and redistributes','Stops cartels and provides a safety net'],
+  ['Central concern','Conflict between classes','Who controls production','Meeting everyone’s needs','Sharing gains and risks','Prosperity through competition']
 ];
-slide('Comparison','Five ideas side by side','matrix',`
-  <h2>Five ideas side by side</h2>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of five ideas">
-  <table>${matrix.map((row,i)=>'<tr>'+row.map((cell,j)=>!i||!j?`<th scope="${i?'row':'col'}">${cell}</th>`:`<td>${cell}</td>`).join('')+'</tr>').join('')}</table></div>
-  <a class="skip" href="#21">Skip the two case studies <span>→</span></a>`,[
-  'Read across the ownership row first. The first column asks what ownership explains. The next two describe social ownership at different levels of generality. Both columns on the right accept a large private sector.',
-  'Now read the allocation row. Markets can exist under several ownership arrangements. Socialism here has its wider meaning, so distribution by contribution applies to Lenin’s lower phase specifically.',
-  'If time is short, jump to the conclusion. Otherwise, test the comparison against two cases where political power complicates the picture.'
-], 'marx social gotha lenin spd kas');
+slide('Comparison','Five views of ownership','matrix','all',{
+  summary:`<table>${matrix.map((row,i)=>'<tr>'+row.map((cell,j)=>!i||!j?`<th scope="${i?'row':'col'}">${cell}</th>`:`<td>${cell}</td>`).join('')+'</tr>').join('')}</table>`,
 
-slide('Case study 01 / USSR','Why the Soviet state grew stronger','soviet dark',`
-  <div class="photo">${pic('dam','A train beside the Dnieper hydroelectric project under construction in 1931')}</div>
-  <div class="copy">${tag('Russia, 1917 to the Stalin era')}
-  <h2>The state grew<br>stronger</h2>
-  <p>Most Russians were peasants in 1917. Lenin’s revolutionary party claimed the authority to act for the working class.</p>
-  <p>Under Stalin, central planning and forced collectivization gave party officials more control over jobs, food and investment.</p></div>`,[
-  'Marx often drew on industrial Britain. Russia had important industrial centres but a largely rural population. Marx and Engels had also considered a Russian route through village communes, conditional on revolution elsewhere. History was less rigid than a simple timetable suggests.',
-  'Lenin had argued for a disciplined vanguard of professional revolutionaries years before 1917. The Bolsheviks seized power amid war and the collapse of the old order. Under Stalin, forced industrialization, collectivization and repression deepened central control.',
-  'The party controlled appointments to key posts through the nomenklatura system. Officials who owed their positions to that machinery had powerful reasons to preserve it. Who could make a state like that give up its power?'
-], 'russia preface vanguard loc ussr');
+},[
+  'Start with the highlighted row. Marxism asks how ownership gives people power. Socialism puts production under social control. Marx’s higher phase of communism adds distribution by need in a classless society.',
+  'The two columns on the right accept a large private sector. Think of the shirt. Is the family’s pay too low, or are the mills keeping prices high?',
+  'Think back to the weaver. We can now distinguish ownership from changes to hours, wages or public services.'
+], 'marx social democracy gotha lenin spd kas');
 
-slide('Case study 02 / China','Markets under one-party rule', 'china',`
-  <div class="copy"><h2>Markets under<br>one-party rule</h2>
-  ${pair('Under Mao','The revolution drew strength from rural peasants. Once in power, the Communist Party collectivized farming.')}
-  ${pair('From 1978','Reforms under Deng Xiaoping opened space for private firms and foreign investment. The party kept political control and the state retained key industries.')}</div>
-  <div class="photo">${pic('china','The Pudong skyline across the river in Shanghai')}</div>`,[
-  'Mao made peasant mobilization central to a movement that had often imagined urban workers in the lead. The Great Leap Forward pushed collectivization to disastrous extremes. The later Cultural Revolution was a separate struggle over politics and authority.',
-  'Reform began in the countryside. Households gained greater control of production, and later reforms expanded foreign trade and stock markets. China’s constitution calls the system a socialist market economy and explicitly recognizes private enterprise.',
-  'Analysts disagree about labels such as state capitalism. We can still answer two separate questions. What can a private business decide? Who can challenge the ruling party for power?'
-], 'mao great china prc');
+slide('Conclusion','Who decides what happens next?', 'end','return',{
+  ...factory,
+  explanation:'<p>A shorter shift gives the weavers time. Public healthcare gives them security when they get sick.</p><p>Owning the mill gives them <b>the final say</b>. With a faster loom, would they make more cloth or go home earlier?</p>'
 
-slide('Conclusion','Who owns the factory?', 'close',`
-  <div class="copy"><h2>Who owns<br>the factory<em>?</em></h2>
-  <p><b>Marxism</b> explains why ownership shapes power. <b>Socialism</b> puts production under social control. In Marx’s higher <b>communism</b>, class rule disappears.</p>
-  <p>If the mill stays private, the debate shifts. <b>Erhard</b> starts with fair competition. <b>Social democrats</b> start with how workers share in the gains.</p></div>
-  <div class="photo">${pic('mechanic','A mechanic working on a steam pump in Lewis Hine’s 1920 photograph')}</div>`,[
-  'Back to our three days at the mill. A shorter shift changed working conditions. Healthcare changed how people shared risk. On Wednesday the workers became owners. Only Wednesday changed who controlled the mill, and one cooperative alone does not transform an entire economy.',
-  'The next time someone calls a policy socialist, ask which decision has changed hands. Who owns the factory? Who decides what to produce? Who gets the benefits? Those answers tell you more than the label.'
+},[
+  'At the beginning we asked what would make it possible to leave at six instead of eight. Now imagine the weavers voting on a new loom. Do they make more cloth, or do they use the time they save to go home earlier?',
+  'Marxism explains why ownership gives people power. Socialists want that power to rest with workers or the public. In Marx’s higher communism, classes and the state disappear.',
+  'If the factory stays private, there are still big choices to make. Erhard wanted competition to spread prosperity. Social democrats wanted bargaining power and public services to spread it further. A country can use both.'
 ], 'marx social gotha kas spd');
