@@ -242,18 +242,19 @@ h1 span{color:var(--accent)}
 .higher .familyAmount{color:var(--accent)}
 
 /* The same household appears in both phases of the final comparison. */
-.finale .heading{left:5cqw;top:8.4cqw;font-size:3.4cqw;width:90cqw}
-.finale :is(.socialism,.communism){width:41cqw;top:16.5cqw}
+.finale :is(.socialism,.communism){width:41cqw;top:10.2cqw}
 .finale .socialism{left:5cqw}
 .finale .communism{left:54cqw}
-.finale h3{margin:0;font:610 4.1cqw/1.05 Instrument;letter-spacing:-.05em}
-.finale h3+span{display:block;color:var(--soft);font-size:1.55cqw;margin-top:.38cqw}
-.finale .example{height:16.2cqw;display:flex;align-items:flex-end;justify-content:center;gap:1cqw;padding-bottom:1cqw}
+.finale h2{margin:0;font:610 4.6cqw/1.05 Instrument;letter-spacing:-.05em}
+.finale h2+span{display:block;color:var(--soft);font-size:1.55cqw;margin-top:.38cqw}
+.finale .example{height:17.2cqw;display:flex;align-items:flex-end;justify-content:center;gap:1cqw;padding-bottom:1cqw}
 .finale .example img{width:15.5cqw;height:auto;filter:drop-shadow(.1cqw .38cqw .3cqw #4b33183a)}
 .finale .share{width:17cqw;bottom:1.1cqw;filter:drop-shadow(.2cqw .2cqw .25cqw #4b33183a)}
 .finale .share i{left:0}
 .finale .points{margin-top:1.2cqw;font-size:1.63cqw;gap:1.05em;line-height:1.32}
 .finale b{color:var(--accent)}
+.ownershipNote{left:5cqw;bottom:4cqw;color:var(--soft);font-size:1.38cqw}
+.ownershipNote span{display:flex;align-items:center;gap:.65em}
 /* Transport stays out of the stage, including on print. */
 #controls:not([hidden]){
  display:flex;align-items:center;gap:3px;position:fixed;left:50%;transform:translateX(-50%);

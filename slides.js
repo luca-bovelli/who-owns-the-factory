@@ -348,18 +348,19 @@ slide(reform,'Social democracy','ownership','bargain',{
 // Hold household, work and ownership constant. Change only the distribution
 // rule and the institutions each phase is supposed to require.
 const phaseColumn=(title,phase,bundles,rule,state)=>
-  `<h3>${title}</h3><span>${phase}</span>
+  `<h2>${title}</h2><span>${phase}</span>
    <div class="example" aria-hidden="true">${households.family}
      <div class="share">${'<i></i>'.repeat(bundles)}</div>
    </div>${bullets(rule,state)}`;
 
-slide(phases,'Society owns the mills in both phases','finale','all',{
+slide(phases,'Socialism and communism','finale','all',{
   socialism:phaseColumn('Socialism','Lower phase',1,
     '<b>By contribution.</b> Equal work earns equal shares. The weaver with two children gets one bundle',
     'The state still enforces the rules for sharing goods'),
   communism:phaseColumn('Communism','Higher phase',2,
     '<b>By need.</b> There’s enough for everyone. The same family gets the two bundles it needs',
-    'Class divisions disappear and the state withers away')
+    'Class divisions disappear and the state withers away'),
+  ownershipNote:label('factory','Society owns the mills in both phases.')
 },[
   'Here socialism means the lower phase in Lenin’s terminology. Socialism as a wider political tradition includes many other views of ownership, markets and the state.',
   'Look at the same weaver twice. The family has two children in both cases and the weaver contributes the same work. In the first phase the individual share depends on that contribution. In the higher phase abundance makes it possible to give the household what it needs.',

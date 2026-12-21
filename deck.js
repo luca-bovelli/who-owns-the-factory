@@ -70,7 +70,7 @@ function pieces(i) {
     add('nav','context',group.tabs.map(([key,label])=>
       `<button data-go="${key}">${icon(topicIcons[key])}<span>${label}</span></button>`).join('')+'<i></i>','nav');
   }
-  if(i) add('heading','heading',s.title.replace(/(\d+)-hour/,'<span>$1-hour</span>'),'h2');
+  if(i && s.scene!=='finale') add('heading','heading',s.title.replace(/(\d+)-hour/,'<span>$1-hour</span>'),'h2');
   for(const [key,html] of Object.entries(s.parts)) {
     if(key==='revolution'||key==='reform'){
       add(key,key,html,'button');
