@@ -6,7 +6,7 @@ const credits = {
     ""
   ],
   "works": [
-    "Abram M. Brown, Mills in Strip District, Pittsburgh (1906), adapted for the cover",
+    "Abram M. Brown, Mills in Strip District, Pittsburgh (1906)",
     "https://commons.wikimedia.org/wiki/File:Mills_in_Strip_District%2C_Pittsburgh_%2884.41.70%29.jpg",
     "Public domain",
     ""

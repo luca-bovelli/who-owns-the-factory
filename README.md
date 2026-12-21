@@ -6,7 +6,7 @@ A 22-slide, fixed 16∶9 illustrated talk about Marxism, socialism, communism, s
 
 ## Presenting
 
-The audience window shows the slides alone. The underlined topic names track the argument and let you switch topics.
+Click a black margin above, below or beside the slide for a floating toolbar. On a screen that fits the slide exactly, press **C**. Use **Esc** to hide the toolbar or interact with the slide to dismiss it automatically. The underlined topic names track the argument and let you switch topics.
 
 - Click or tap the slide, press Space, or use the arrow keys, Page Up and Page Down, or a horizontal swipe.
 - Press **F** for fullscreen. **Home** and **End** jump to the beginning and end.
@@ -27,4 +27,4 @@ Edit the slide text and presenter cues in `slides.js`, references in `sources.js
 
 ## Credits
 
-Each slide’s notes link to the original images and historical sources. The artwork uses cropped, recoloured and composited archival images. The Stockholm photograph by kaimar and Shanghai photograph by xiquinhosilva are available under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The Anton and Barlow font licenses are in `assets`.
+The mill, clock and thread spools are original 3D models rendered in Blender. An animated SVG on the clock face tracks the hours in the example. The notes link to historical sources and to the originals of the cropped, toned archival photographs and illustrations. The Stockholm photograph by kaimar and Shanghai photograph by xiquinhosilva are available under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The Newsreader and Instrument Sans font licenses are in `assets`. The [Lucide](https://lucide.dev/) icons in `icons.js` are covered by [their license](assets/lucide-LICENSE.txt).

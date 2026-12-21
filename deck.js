@@ -7,6 +7,34 @@ const fromURL=()=>clamp((Number.parseInt(location.hash.slice(1),10)||1)-1);
 let current=fromURL(), speaker=null;
 const presenting=new URLSearchParams(location.search).has('presenter') && window.opener;
 const btn=a=>$('[data-action="'+a+'"]');
+// The transport is a separate layer in the letterbox, outside the slide tree.
+const controls=$('#controls');
+function tool(action,glyph,title){
+  return `<button data-action="${action}" title="${title}" aria-label="${title}">${icon(glyph)}</button>`;
+}
+if(!presenting){
+  controls.innerHTML=[
+    tool('index','layout-grid','Slide index (I)'),tool('notes','notebook-text','Notes and sources (N)'),
+    tool('presenter','presentation','Presenter window (P)'),'<i></i>',
+    tool('back','chevron-left','Previous slide (←)'),
+    '<button id="count" data-action="index" title="Jump to slide"></button>',
+    tool('next','chevron-right','Next slide (→)'),'<i></i>',
+    tool('help','keyboard','Shortcuts (?)'),document.fullscreenEnabled?tool('full','maximize','Fullscreen (F)'):'',
+    tool('hide','x','Hide controls (Esc)'),'<div id="progress"></div>'
+  ].join('');
+}
+function hideControls(){controls.hidden=true}
+function showControls(top=false){
+  if(presenting||panel.open)return;
+  controls.dataset.edge=top?'top':'bottom';
+  controls.hidden=false;
+}
+document.addEventListener('click',e=>{
+  if(e.target===document.body||e.target===document.documentElement)
+    showControls(e.clientY<innerHeight/2);
+});
+stage.addEventListener('pointerdown',hideControls);
+stage.addEventListener('focusin',hideControls);
 // The same section stays mounted. Only the parts that change are replaced.
 const surface=document.createElement('section');
 surface.className='screen';
@@ -17,6 +45,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const mounted=new Map();
 const ease='cubic-bezier(.22,.74,.19,1)';
 const find=state=>slides.findIndex(s=>s.state===state);
+const topicIcons={day:'clock-3',twelve:'coins',many:'cog',cooperative:'users-round',owen:'book-open',
+  lower:'megaphone',workers:'vote',spd:'handshake',erhard:'scale',policy:'columns-3'};
 const chapters=[
   {start:'opening',label:'Political economy'},
   {start:'day',label:'Marx and capitalism',tabs:[
@@ -37,12 +67,12 @@ function pieces(i) {
   const s=slides[i], group=chapter(i);
   const items=[];
   function add(id, style, text, tag='div') { items.push({id,style,text,tag}) }
-  add('mast','mast',group.label);
+  add('mast','mast','<svg aria-hidden="true" viewBox="0 0 40 24"><path fill="currentColor" d="M0 13 12 3v21H0zm14 0L26 3v21H14zm14 0L40 3v21H28z"/></svg>'+group.label);
   if(group.tabs) {
     add('nav','context',group.tabs.map(([key,label])=>
-      `<button data-go="${key}"><span>${label}</span></button>`).join('')+'<i></i>','nav');
+      `<button data-go="${key}">${icon(topicIcons[key])}<span>${label}</span></button>`).join('')+'<i></i>','nav');
   }
-  if(i) add('heading','heading',s.title,'h2');
+  if(i) add('heading','heading',s.title.replace(/(\d+)-hour/,'<span>$1-hour</span>'),'h2');
   for(const [key,html] of Object.entries(s.parts)) {
     if(key==='revolution'||key==='reform'){
       add(key,key,html,'button');
@@ -54,7 +84,7 @@ function make(item) {
   const node=document.createElement(item.tag);
   node.className=item.style;
   node.innerHTML=item.text;
-  if(item.style==='hours') node.setAttribute('aria-hidden','true');
+  if(item.style==='hours')node.setAttribute('aria-hidden','true');
   if(item.style==='context') node.setAttribute('aria-label','Topics in this section');
   if(item.id==='revolution'||item.id==='reform'){
     node.dataset.go=item.id==='revolution'?'lower':'workers';
@@ -64,9 +94,8 @@ function make(item) {
 function setScene(el,i) {
   const s=slides[i];
   el.className='screen '+s.scene+' '+s.state;
-  const start=chapter(i).start;
-  el.dataset.tone=({cooperative:'red',method:'red',spd:'blue'})[start] ||
-    (start==='lower' && i<find('workers') ? 'dark':'paper');
+  el.dataset.tone=['method','lower','higher','ussr','soviet','china','spd','erhard','sweden'].includes(s.state)
+    ?'dark':s.state==='owen'?'parchment':'ivory';
   el.setAttribute('aria-label',`${i+1} of ${n}. ${s.title}`);
   el.setAttribute('aria-roledescription','slide');
 }
@@ -122,18 +151,18 @@ function reconcile(i,previous) {
   markTab(surface,i);
   if(animate){
     for(const el of entering) {
-      const photo=el.classList.contains('exhibit');
+      const photo=el.matches('.exhibit,.model,.yarn,.hours');
       const delay=photo?0:el.matches('.heading,.context,.mast')?115:185;
       const a=el.animate([
         {opacity:0,translate:'0 '+(photo?0:(back?-7:7))+'px'},
         {opacity:1,translate:'0 0'}
-      ],{delay,duration:photo?475:300,easing:ease,fill:'backwards'});
+      ],{delay,duration:photo?480:320,easing:ease,fill:'backwards'});
       a.id='entrance';
     }
     // Move the two labels between the debate and the running header.
     if(slides[previous].scene==='debate'||slides[i].scene==='debate'){
       for(const key of ['lower','workers']){
-        const selector=`[data-go="${key}"] :is(strong,span)`;
+        const selector=`[data-go="${key}"] :is(strong,.context span)`;
         const from=exitLayer.querySelector(selector), to=surface.querySelector(selector);
         if(!from||!to)continue;
         const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
@@ -193,7 +222,7 @@ function notes(i){
     ${art[i].length?`<h3>Artwork</h3><ul class="sources">${art[i].map(k=>{
       const [by,url,lic,l]=credits[k];
       return '<li>'+link(by,url)+' ('+(l?link(lic,l):lic)+')</li>';
-    }).join('')}</ul><p class="sources">Images via Wikimedia Commons. Crops, cutouts, tonal edits and photomontage for this presentation.</p>`:''}`;
+    }).join('')}</ul><p class="sources">Images via Wikimedia Commons. Cropped and toned for this presentation.</p>`:''}`;
 }
 function send(target,action,i) {
   if(target&&!target.closed) target.postMessage({deck:'factory',action,i},location.protocol==='file:'?'*':location.origin);
@@ -217,6 +246,10 @@ function display(i){
   }
   reconcile(current,lastSlide);
   lastSlide=current;
+  btn('back').disabled=current===0;
+  btn('next').disabled=current===n-1;
+  $('#count').innerHTML=fmt(current+1)+'<span> / '+fmt(n)+'</span>';
+  $('#progress').style.width=100*(current+1)/n+'%';
   $('#announce').textContent=`Slide ${current+1}. ${slides[current].title}`;
   send(speaker,'display',current);
 }
@@ -238,7 +271,7 @@ function drawer(type){
     html='<button data-action="presenter" class="feature">Open presenter window ↗</button>'+notes(current);
   }else{
     title='Keyboard shortcuts';
-    html=[['Next slide','→ / Space / Page Down'],['Previous slide','← / Page Up'],['First or last slide','Home / End'],['Skip Soviet and Chinese cases','S'],['Slide index','I'],['Notes and sources','N'],['Presenter window','P'],['Fullscreen','F'],['Shortcuts','?'],['Close panel','Esc']].map(([label,key])=>`<div class="shortcut">${label}<kbd>${key}</kbd></div>`).join('')+'<h3>Touch</h3><p>Tap or click to advance. Swipe left or right to change slides.</p>';
+    html=[['Next slide','→ / Space / Page Down'],['Previous slide','← / Page Up'],['First or last slide','Home / End'],['Skip Soviet and Chinese cases','S'],['Floating toolbar','C'],['Slide index','I'],['Notes and sources','N'],['Presenter window','P'],['Fullscreen','F'],['Shortcuts','?'],['Close panel','Esc']].map(([label,key])=>`<div class="shortcut">${label}<kbd>${key}</kbd></div>`).join('')+'<h3>Touch</h3><p>Click a black margin for controls. Tap or click the slide to advance. Swipe left or right to change slides.</p>';
   }
   inside.innerHTML=`<div class="drawer-head"><h2 id="panelTitle">${title}</h2><button data-action="dismiss" aria-label="Close">×</button></div>${html}`;
   panel.dataset.type=type;
@@ -248,6 +281,7 @@ function drawer(type){
 }
 function perform(a){
   if(a==='next'||a==='back')return go(current+(a==='next'?1:-1));
+  if(a==='hide')return hideControls();
   if(a==='skip')return go(find('workers'));
   if(a==='dismiss')return panel.close();
   if(a==='full'){
@@ -258,7 +292,7 @@ function perform(a){
     url.searchParams.set('presenter','1');
     speaker=window.open(url.href,'factory-speaker','popup,width=700,height=850');
     if(speaker){if(panel.open)panel.close();speaker.focus();send(speaker,'display',current)}
-    else{drawer('notes');btn('presenter').textContent='Allow pop-ups to open presenter view'}
+    else{drawer('notes');inside.querySelector('[data-action=presenter]').textContent='Allow pop-ups to open presenter view'}
   }else if(['notes','help','index'].includes(a)){
     if(panel.open&&panel.dataset.type===a)panel.close();
     else drawer(a);
@@ -267,13 +301,18 @@ function perform(a){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(b?.dataset.action)perform(b.dataset.action);
-  if(b?.dataset.slide)go(Number(b.dataset.slide));
+  if(b?.dataset.slide){hideControls();go(Number(b.dataset.slide))}
   if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close();
 });
 window.addEventListener('keydown',e=>{
   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey)return;
   const k=e.key.toLowerCase();
   if(e.target.closest('select'))return;
+  if(!panel.open&&!presenting){
+    if(k==='c'){e.preventDefault();controls.hidden?showControls():hideControls();return}
+    if(k==='escape'){hideControls();return}
+    if(k==='s'&&canSkip(current))hideControls();
+  }
   if((k===' '||k==='enter')&&e.target.closest('button,a'))return;
   if(!panel.open&&k==='s'&&canSkip(current)){e.preventDefault();perform('skip');return}
   if(!presenting&&['i','n','?','p','f'].includes(k)){
@@ -281,7 +320,7 @@ window.addEventListener('keydown',e=>{
   }
   if(panel.open)return;
   const to={arrowright:current+1,pagedown:current+1,' ':current+(e.shiftKey?-1:1),arrowleft:current-1,pageup:current-1,home:0,end:n-1}[k];
-  if(typeof to==='number'){e.preventDefault();go(to)}
+  if(typeof to==='number'){e.preventDefault();hideControls();go(to)}
 });
 let touch=null;
 stage.addEventListener('touchstart',e=>{
@@ -300,7 +339,7 @@ window.addEventListener('message',e=>{
   if(presenting&&e.source===window.opener&&action==='display'&&Number.isInteger(i))display(i);
   if(speaker&&e.source===speaker){
     if(action==='ready')send(speaker,'display',current);
-    if(action==='goto'&&Number.isInteger(i))go(i);
+    if(action==='goto'&&Number.isInteger(i)){hideControls();go(i)}
   }
 });
 if(presenting){
@@ -312,6 +351,12 @@ if(presenting){
 }
 document.addEventListener('fullscreenchange',()=>{
   document.body.classList.toggle('fullscreen',Boolean(document.fullscreenElement));
+  const full=btn('full');
+  if(full){
+    full.innerHTML=icon(document.fullscreenElement?'minimize':'maximize');
+    full.title=document.fullscreenElement?'Exit fullscreen (F)':'Fullscreen (F)';
+    full.setAttribute('aria-label',full.title);
+  }
 });
 let idle;
 document.addEventListener('pointermove',()=>{
@@ -323,10 +368,12 @@ display(current);
 if(!presenting){
   // Fetch later illustrations quietly while the first slide is being read.
   window.addEventListener('load',async()=>{
-    for(const key of new Set(art.slice(current+1).flat())){
+    const upcoming=slides.slice(current+1).flatMap(s=>Object.values(s.parts).flatMap(html=>
+      Array.from(html.matchAll(/src="(assets\/[^"]+)"/g),m=>m[1])));
+    for(const src of new Set(upcoming)){
       const image=new Image();
       image.fetchPriority='low';
-      image.src='assets/'+key+'.webp';
+      image.src=src;
       await image.decode().catch(()=>{});
     }
   });
