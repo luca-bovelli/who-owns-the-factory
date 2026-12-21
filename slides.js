@@ -130,17 +130,12 @@ slide(work,'The 10-hour day','mill','ten',{
 const market='Cloth production and sales';
 const stack=Array.from({length:15},(_,i)=>
   `<i style="--level:${i}"></i>`).join('');
-// Trace the front and right faces at the boundary between bundles 12 and 13.
-const orderLine=`<svg viewBox="0 0 170 1" aria-hidden="true">
-  <path d="M0 -3H31 M139 4H170"/>
-  <path class="edge" d="M31 -3L117 17L139 4"/>
-</svg>`;
 const mills={
   ...factory,rival:studio('rival','The rival mill with a pitched roof and one chimney'),
   ourMill:'Our mill',theirMill:'Rival mill',
   cloth:`<div class="stack" aria-hidden="true">${stack}</div>
     <div class="stack" aria-hidden="true">${stack}</div>
-    <div class="demand">${orderLine}<span>Demand<b>120 m per mill</b></span>${orderLine}</div>`,
+    <div class="demand">Demand<b>120 m per mill</b></div>`,
   scaleKey:'1 bundle = 10 m'
 };
 slide(market,'The mill is 20 metres short','production','orders',{
@@ -161,7 +156,7 @@ slide(market,'Would faster looms pay off?','production','faster',{
     'Of the <b>50 extra metres</b>, 20 fill the gap in our order. We need buyers for the other 30',
     'The owner buys the looms, expecting the extra sales to more than cover the cost')
 },[
-  'All five red bundles are new capacity. Two bring us up to the demand line and three go beyond it. We have yet to make or sell that extra cloth.',
+  'All five red bundles are new capacity. Two bring us up to the demand marker and three go beyond it. We have yet to make or sell that extra cloth.',
   'The owner weighs the expected revenue against financing, maintenance, extra cotton and energy, and compares the alternatives. Suppose the new looms are cheap enough to lower cost per metre even after those expenses.',
   'The mill can now offer a lower price and still make money. Where might the extra orders come from?'
 ], 'machinery value');
@@ -184,7 +179,7 @@ slide(market,'60 metres of unsold cloth','production','unsold',{
     'Buyers still order only 120 metres from each',
     'Each mill has <b>30 metres left over</b>. Selling at a lower price would mean taking a loss')
 },[
-  'Now both mills have actually made the cloth. The three bundles above each demand line remain unsold. At the price the owners planned on, customers buy 240 metres. If demand had grown to 300, there would be no unsold cloth.',
+  'Now both mills have actually made the cloth. The three bundles above each demand marker remain unsold. At the price the owners planned on, customers buy 240 metres. If demand had grown to 300, there would be no unsold cloth.',
   'Each owner had a reason to invest. Why did two apparently sound decisions leave six bundles unsold?'
 ], 'manifesto machinery');
 

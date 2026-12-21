@@ -56,9 +56,9 @@ h1 span{color:var(--accent)}
 .cover p{margin-top:3.2cqw;color:var(--soft);font-size:1.88cqw;line-height:1.33;letter-spacing:-.024em}
 
 /* Center each chapter title and subtitle as a single unit. */
-.screen.section{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.55cqw;text-align:center}
+.screen.section{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.87cqw;text-align:center;padding-bottom:.68cqw}
 .section .heading,.section .subtitle{position:static}
-.section .heading{font-size:7.34cqw;letter-spacing:-.056em;line-height:1.015;padding:0}
+.section .heading{font-size:7.34cqw;letter-spacing:-.056em;line-height:1.2;padding:0}
 .section .subtitle{font-size:2.2cqw;font-weight:500;color:var(--accent)}
 
 /* The dial is shared across the four stages of the working-day dispute. */
@@ -135,10 +135,11 @@ h1 span{color:var(--accent)}
 .production em{display:block;font:560 1.49cqw/1.6 Instrument;color:var(--accent)}
 .scaleKey{width:14cqw;left:43cqw;top:47.35cqw;font-size:1.29cqw;color:var(--soft);font-weight:500}
 .cloth{--pitch:1.15cqw;--order:12;left:27.5cqw;bottom:13.1cqw;width:45cqw;height:19.2cqw;pointer-events:none}
-.stack{position:absolute;bottom:0;left:1.2cqw;width:12.6cqw}
-.stack:nth-child(2){left:auto;right:1.2cqw}
+/* Align the two inward-facing corners of the twelfth fold with one level. */
+.stack{position:absolute;bottom:.31cqw;left:1.2cqw;width:12.6cqw}
+.stack:nth-child(2){left:auto;right:1.2cqw;bottom:-.31cqw}
 /* One projected floor for the four objects, behind the persistent mill. */
-.cloth:before{content:"";position:absolute;z-index:-1;left:-27.5cqw;bottom:-7.35cqw;width:100cqw;height:33cqw;background:url(assets/floor.webp) center/100% 100% no-repeat}
+.cloth:before{content:"";position:absolute;z-index:-1;left:-27.5cqw;bottom:-7.35cqw;width:100cqw;height:33cqw;background:url(assets/floor.webp?v=15) center/100% 100% no-repeat}
 /* The atlas contains three folds of the same cloth, each in charcoal and red. */
 .stack i{position:absolute;left:0;bottom:calc((var(--level) + .5)*var(--pitch) - 2.9cqw);width:100%;aspect-ratio:480/221;
   --fold:0%;--delay:max(0ms,calc((var(--level) - 10)*64ms));
@@ -156,13 +157,15 @@ h1 span{color:var(--accent)}
 .faster .stack:first-child i:nth-child(n+11):after,
 .many .stack:nth-child(2) i:nth-child(n+13):after,
 :is(.unsold,.glut) .stack i:nth-child(n+13):after{opacity:1}
-.demand{position:absolute;width:100%;bottom:calc(var(--order)*var(--pitch));display:flex;align-items:center;justify-content:center;transform:translateY(50%);text-align:center;font-size:1.34cqw;color:var(--soft)}
+.demand{position:absolute;inset-inline:13.45cqw;bottom:calc(var(--order)*var(--pitch));transform:translateY(50%);text-align:center;font-size:1.34cqw;color:var(--soft)}
 .demand b{display:block;font-size:1.5cqw;color:var(--ink)}
-.demand svg{position:absolute;top:50%;width:17cqw;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
-.demand svg:first-of-type{left:-1cqw}
-.demand svg:last-of-type{right:-1cqw}
-.demand .edge{stroke:#fffaf0;filter:drop-shadow(0 1px 1px #0009)}
-.orders .demand svg:first-of-type .edge{stroke:var(--ink);filter:none}
+.demand:before,.demand:after{
+  content:"";position:absolute;top:50%;translate:0 -50%;width:3.55cqw;height:.7cqw;
+  background:radial-gradient(circle closest-side,var(--ink) 90%,transparent 100%) left center/.7cqw 100% no-repeat,
+    repeating-linear-gradient(90deg,currentColor 0 .4cqw,transparent .4cqw .71cqw) right center/2.54cqw .14cqw no-repeat;
+}
+.demand:before{left:0}
+.demand:after{right:0;scale:-1 1}
 
 /* Ownership is always read across the foot of the screen. */
 .ownership .model{width:43.7cqw;top:4.3cqw;left:2.7cqw}
