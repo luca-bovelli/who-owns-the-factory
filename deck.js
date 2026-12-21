@@ -45,14 +45,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const mounted=new Map();
 const ease='cubic-bezier(.22,.74,.19,1)';
 const find=state=>slides.findIndex(s=>s.state===state);
-const topicIcons={day:'clock-3',twelve:'coins',many:'cog',cooperative:'users-round',owen:'book-open',
+const topicIcons={day:'clock-3',twelve:'coins',orders:'cog',many:'store',jobs:'clock-3',control:'factory',cooperative:'users-round',owen:'book-open',
   lower:'megaphone',workers:'vote',spd:'handshake',erhard:'scale',policy:'columns-3'};
 const chapters=[
   {start:'opening',label:'Political economy'},
   {start:'day',label:'Marx and capitalism',tabs:[
-    ['day','Working hours'],['twelve','Surplus value'],['many','Competition']]},
-  {start:'cooperative',label:'Social ownership',tabs:[
-    ['cooperative','The cooperative'],['owen','Early socialists']]},
+    ['day','Working hours'],['twelve','Surplus value'],['orders','Productivity'],['many','Competition']]},
+  {start:'jobs',label:'Ownership and control',tabs:[
+    ['jobs','Staffing'],['control','Private ownership'],['cooperative','The cooperative'],['owen','Early socialists']]},
   {start:'method',label:'Political change'},
   {start:'lower',label:'Political change',tabs:[
     ['lower','Revolution'],['workers','Reform']]},

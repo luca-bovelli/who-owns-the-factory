@@ -2,7 +2,7 @@
 
 [Open the presentation](https://luca-bovelli.github.io/who-owns-the-factory/)
 
-A 22-slide, fixed 16∶9 illustrated talk about Marxism, socialism, communism, social democracy and Germany’s social market economy. The factory example connects changes in working conditions with questions about ownership and political power.
+A 27-slide, fixed 16∶9 illustrated talk about Marxism, socialism, communism, social democracy and Germany’s social market economy. The factory example connects changes in working conditions with questions about ownership and political power.
 
 ## Presenting
 
@@ -11,13 +11,13 @@ Click a black margin above, below or beside the slide for a floating toolbar. On
 - Click or tap the slide, press Space, or use the arrow keys, Page Up and Page Down, or a horizontal swipe.
 - Press **F** for fullscreen. **Home** and **End** jump to the beginning and end.
 - Press **P** to open the synchronized presenter window. Keep it on your own screen and share only the slide window. It contains the slide picker, speaker notes, links to sources and navigation controls.
-- On slide 12, press **S** or select **Skip to reform** in the presenter window to jump over the optional Soviet and Chinese cases to slide 15.
+- On slide 17, press **S** or select **Skip to reform** in the presenter window to jump over the optional Soviet and Chinese cases to slide 20.
 - For private review, **I** opens the index, **N** opens the notes and citations, and **?** lists shortcuts. These panels appear on the current screen until you press **Esc**.
 - Append a number such as `#14` to the URL to link to a slide.
 
 ## Sequence
 
-Slides 1–6 follow the weavers’ dispute over hours and wages. Slides 7–9 explore who could own the mill and how ownership might change. Slides 10–14 follow the revolutionary argument, and 15–17 return to democratic reform. Slides 18–20 compare German approaches to competition and welfare. Slides 21–22 compare the terms and return to the original dispute.
+Slides 1–5 follow the weavers’ dispute over hours and wages. Slides 6–9 follow two mills as they invest in faster looms and overestimate demand. The figures are hypothetical. Slides 10–14 ask who decides between layoffs and shorter shifts, then explore how ownership might change. Slides 15–19 follow the revolutionary argument, and 20–22 return to democratic reform. Slides 23–25 compare German approaches to competition and welfare. Slides 26–27 compare the terms and return to the original dispute.
 
 ## Editing
 
@@ -27,4 +27,6 @@ Edit the slide text and presenter cues in `slides.js`, references in `sources.js
 
 ## Credits
 
-The mill, clock and thread spools are original 3D models rendered in Blender. An animated SVG on the clock face tracks the hours in the example. The notes link to historical sources and to the originals of the cropped, toned archival photographs and illustrations. The Stockholm photograph by kaimar and Shanghai photograph by xiquinhosilva are available under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The Newsreader and Instrument Sans font licenses are in `assets`. The [Lucide](https://lucide.dev/) icons in `icons.js` are covered by [their license](assets/lucide-LICENSE.txt).
+The mill, clock and thread spools are original 3D models rendered in Blender. The clock marks elapsed hours. Its short and long hands frame the highlighted interval. CSS blends between 19 lighting angles from Blender as the hands rotate over the SVG dial.
+
+The notes link to historical sources and to the originals of the cropped, toned archival photographs and illustrations. The Stockholm photograph by kaimar and Shanghai photograph by xiquinhosilva are available under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The Newsreader and Instrument Sans font licenses are in `assets`. The [Lucide](https://lucide.dev/) icons in `icons.js` are covered by [their license](assets/lucide-LICENSE.txt).

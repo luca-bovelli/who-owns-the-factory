@@ -23,10 +23,6 @@ const clockMarks=Array.from({length:60},(_,i)=>{
   if(!hour)return tick;
   return tick+`<text x="${500+288*Math.sin(t)}" y="${500-288*Math.cos(t)}">${i/5||12}</text>`;
 }).join('');
-const clockHand=side=>`<g class="hand ${side}">
-  <path d="M486 500 491 269 500 242 509 269 514 500Z" fill="#faf7ec" stroke="#27251f" stroke-width="2"/>
-  <path d="M500 245 508 269 513 500H500Z" fill="#c6c5bd"/>
-</g>`;
 const shift = {
   hours:studio('clock','A twelve-hour shift, divided into hours worked')+
     `<svg class="dial" viewBox="0 0 1000 1000" aria-hidden="true">
@@ -36,13 +32,10 @@ const shift = {
         <circle class="surplus" cx="500" cy="500" r="184" pathLength="12"/>
       </g>
       <g class="marks">${clockMarks}</g>
-      ${clockHand('start')}${clockHand('finish')}
-      <g class="pin">
-        <circle cx="500" cy="500" r="28" fill="#22211f" stroke="#dedbd1" stroke-width="5"/>
-        <circle cx="500" cy="500" r="14" fill="#f35a2b"/>
-        <path d="M491 496a10 10 0 0 1 13-5" stroke="#ffb28d" stroke-width="3" fill="none"/>
-      </g>
-    </svg><div class="readout"><strong>12</strong><strong>10</strong><span>hours</span></div>`
+    </svg>
+    <div class="movement"><div class="hand start"></div><div class="hand finish"></div></div>
+    <div class="pin"></div>
+    <div class="readout"><strong>12</strong><strong>10</strong><span>hours</span></div>`
 };
 const wages = {
   ...shift, firstHalf:'Day’s wage<b>6 h</b>'
@@ -53,8 +46,8 @@ slide('Political economy','Who owns the factory?', 'cover','opening',{
   ...factory,
   opening: '<h1>Who owns<br>the factory<span>?</span></h1><p>Marxism, socialism, communism<br>and the modern market economy</p>'
 },[
-  'Imagine you work in a textile mill. Your union wins a shorter shift. Later, the government gives everyone healthcare. Eventually, you and your coworkers buy the mill together. Which of those changes made you an owner?',
-  'Each of those changes could improve your life. They give you very different kinds of power. Let’s start with the one you would notice at the end of a long shift.'
+  'Imagine a faster loom arrives at your mill. You could all finish earlier. Or two of you could lose your jobs. Who gets to choose?',
+  'We’ll follow ten weavers through that decision. First we need to see why they wanted a shorter day and why the owner resisted.'
 ], 'marx social');
 
 slide(work,'The 12-hour day','mill','day',{
@@ -62,7 +55,7 @@ slide(work,'The 12-hour day','mill','day',{
   ...answer(
     '<b>Britain, 1833.</b> A 12-hour limit for teenagers in many textile mills',
     'Many had worked longer shifts',
-    'Imagine weavers asking for <b>10 hours at the same pay</b>')
+    'Imagine ten weavers asking for <b>10 hours at the same daily pay</b>')
 },[
   'Twelve hours was an upper limit for 13- to 18-year-olds in the mills the law covered. Younger children had shorter limits. Four inspectors covered some 4,000 mills. Many employers evaded the law.',
   'Picture the mill at the end of the tenth hour. The weaver wants to go home. The owner has orders to fill. Who gets to decide when the looms stop?'
@@ -96,26 +89,67 @@ slide(analysisSection,'Surplus value','mill','twelve',{
 slide(analysisSection,'The 10-hour day','mill','ten',{
   ...wages, secondHalf:'Surplus value<b>4 h</b>',
   ...answer(
-    'Weavers win <b>two hours off</b> at the same pay',
-    'Surplus falls from six hours to <b>four</b>',
-    'The owner can buy a faster loom to make up the difference')
+    'The weavers win <b>two hours off</b> at the same daily pay',
+    'Six hours still cover the wage, leaving <b>four</b> hours of surplus',
+    'At the same pace, they also weave less cloth. The mill still has orders to fill')
 },[
   'The dark half of the dial still covers the first six hours. The red sector shrinks from six hours to four. The two hours in grey now belong to the weavers.',
-  'The workers have gained time. The owner still decides what to do with the mill and could buy a machine that produces more cloth per hour.'
+  'We just measured how the working day is divided in Marx’s theory. Now count actual metres of cloth. A machine can increase output per hour. That alone tells us neither how much new value the labour creates nor what the owner earns.'
 ], 'hours value');
 
-slide(analysisSection,'When mills make too much','supply','many',{
-  ...spools,
+// The scale stays fixed while each mill changes equipment. Capacity becomes
+// actual production only when both mills choose to run the full shift.
+const market='Cloth production and sales';
+const mills={
+  ...factory,rival:studio('mill','The rival textile mill'),
+  ourMill:'Our mill',theirMill:'Rival mill',
+  cloth:'<div class="bolt"><i></i></div>'.repeat(2)
+};
+slide(market,'The mill is 20 metres short','production','orders',{
+  ...mills, ourOutput:'100 m', theirOutput:'120 m',
   ...answer(
-    'A faster loom cuts one mill’s costs',
-    'When every mill upgrades, supply can exceed demand. Marx called this <b>overproduction</b>',
-    'Bigger firms can buy up failing mills',
-    'Marx expected workers to organize as ownership concentrated')
+    'Two mills each have orders for <b>120 metres a day</b>',
+    'Our ten weavers each make one metre an hour. In ten hours they make <b>100 metres</b>',
+    'If we can’t fill the order, buyers may switch mills')
 },[
-  'A shortage of paying customers can coexist with plenty of people who still need clothes. Marx called this overproduction. A mill might cut jobs even though its workers are more productive than ever.',
-  'This is much of what Marxism tries to explain. Who controls production? How do their decisions affect workers? Why can a growing economy be unstable?',
-  'Marx expected workers eventually to overturn capitalism. Even before he wrote about it, some people had tried to organize work differently.'
-], 'manifesto capital marx');
+  'These are invented numbers for a daily order, separate from the historical law. Each block below is ten metres. We used to make twelve blocks. Only our mill changed its shift, so the rival can still deliver twelve.',
+  'Our wage bill is unchanged and we have less cloth to sell. We could hire two more weavers, turn down orders or buy equipment. We’ll follow the equipment option and spell out when it pays.'
+], 'hours machinery');
+
+slide(market,'Would faster looms pay off?','production','faster',{
+  ...mills, ourOutput:'150 m', theirOutput:'120 m',
+  ...answer(
+    'New looms could raise output from 10 to <b>15 metres an hour</b>',
+    'That covers our order with <b>30 metres to spare</b>',
+    'The owner buys the looms, expecting the extra sales to more than cover the cost')
+},[
+  'At ten hours, the same ten people could now weave 150 metres. That is capacity. We still need buyers. Even getting back to 120 would mean selling 20 metres more than we can make today.',
+  'The owner weighs the expected revenue against financing, maintenance, extra cotton and energy, and compares the alternatives. Suppose the new looms are cheap enough to lower cost per metre even after those expenses.',
+  'The mill can now offer a lower price and still make money. Where might the extra orders come from?'
+], 'machinery value');
+
+slide(market,'The rival matches our price','production','many',{
+  ...mills, ourOutput:'150 m', theirOutput:'150 m',
+  ...answer(
+    'Lower costs let us <b>charge less</b> per metre',
+    'We could sell the extra 30 metres to customers who used to buy from the rival',
+    'To keep them, the rival buys the same looms. Both mills can now make <b>150 metres a day</b>')
+},[
+  'Buyers can switch because the cloth is interchangeable. One mill can grow at the other’s expense. If the rival matches our price, we lose that advantage.',
+  'Suppose it also runs ten weavers for ten hours. Each mill can now make 150 metres. Both could gain sales if lower prices attract enough new demand. What happens if they don’t?'
+], 'machinery manifesto');
+
+slide(market,'60 metres of unsold cloth','production','unsold',{
+  ...mills, ourOutput:'120 m sold · 30 m unsold', theirOutput:'120 m sold · 30 m unsold',
+  ...answer(
+    'Both owners expect sales to rise at the lower price. Each mill makes <b>150 metres</b>',
+    'Buyers still order only 120 metres from each',
+    'Marx called this <b>overproduction</b>. The mills made more than they can sell at a profit')
+},[
+  'Suppose each owner decides how much to weave before knowing how many new orders will arrive. At the price they planned on, customers buy 240 metres. If demand had grown to 300, there would be no unsold cloth.',
+  'Marx meant production beyond what can be sold profitably. People might still need shirts. Imagine a further price cut would lose money, there are no new buyers, and storage costs money. Both mills decide to make only what they can sell tomorrow.',
+  'Repeated losses could force weaker mills to close or sell to larger firms. Marx expected concentrated ownership and shared working conditions to encourage workers to organize. We can examine who makes the next decision even if both firms survive.'
+], 'manifesto capital machinery');
 
 const change = 'Social ownership';
 const ledger = (owner,sale,decision) => ({
@@ -126,25 +160,58 @@ const ledger = (owner,sale,decision) => ({
 const cooperative = {...factory,...ledger('The workers','On the market','Cooperative members')};
 const privateMill = ledger('Private shareholders','On the market','Managers and unions');
 
-slide(change,'Who should own the mill?','ownership','cooperative',{
-  ...cooperative,
+const schedules={
+  ...factory,
+  labels:label('shirt','Daily order')+label('users-round','Cut two jobs'),
+  question:label('clock-3','Share the work'),
+  owner:'120 metres', sale:'8 people × 10 hours', decision:'10 people × 8 hours'
+};
+slide(change,'Fewer jobs or shorter shifts?','ownership','jobs',{
+  ...schedules,
   ...answer(
-    'Marx argued for <b>common ownership</b>',
-    'Under socialism, workers or the public control production',
-    'In a cooperative, weavers could vote to use faster looms for shorter shifts')
+    'To avoid another pile of unsold cloth, our mill cuts output to <b>120 metres</b>',
+    'Each weaver now makes 1.5 metres an hour. The order takes <b>80 hours of work</b>',
+    'We can drop two jobs or shorten everyone’s shift by two hours')
 },[
-  'Marxism explains how control over production gives owners power. Social ownership was Marx’s answer to that problem. Here is one possible form, a worker cooperative. The mill can still compete with other mills for customers. A market answers how cloth gets sold. Ownership answers who has the final say over the enterprise.',
-  'One cooperative inside a capitalist economy does not make the entire economy socialist. The larger question is how widely that kind of control extends.'
+  'Look at our mill alone. Ten workers on ten-hour shifts give us 100 hours of labour. At 1.5 metres per worker per hour, 120 metres needs only 80 hours. We assume each person runs one loom independently.',
+  'Both schedules below deliver exactly the same order. They are two possible choices. We could also retrain people or use spare time for maintenance. Who gets to choose between them?'
+], 'machinery hours');
+
+const authority={
+  ...factory, labels:label('factory','Mill ownership')+label('shirt','Daily order'),
+  question:label('vote','Final say on shifts'), sale:'120 metres'
+};
+slide(change,'Who decides whose job goes?','ownership','control',{
+  ...authority, owner:'Private owner',decision:'The owner',
+  ...answer(
+    'Suppose both schedules are affordable and each weaver keeps the same daily pay',
+    'The owner prefers to save two wages. The weavers would rather share the work',
+    'Their agreement limits hours but gives them <b>no vote on layoffs</b>. The owner decides')
+},[
+  'Assume the daily wage is guaranteed for each person kept on, both schedules are affordable, and no law or union agreement requires a vote. The owner controls hiring and staffing. The people who stand to lose their livelihood can argue their case, but the owner has the final say.',
+  'A private owner could still keep everyone. A union could also bargain for a veto. The issue is who holds that authority as a matter of right. Socialists add a judgement here. Workers whose livelihoods depend on a decision should share power over it. How could they secure that power?'
+], 'social property hours');
+
+slide(change,'A worker-owned mill','ownership','cooperative',{
+  ...authority,owner:'The weavers',decision:'All ten weavers',
+  ...answer(
+    'Suppose the weavers believe everyone whose job is at stake deserves <b>a vote</b>',
+    'If they buy the mill together, they can give each member one vote on the two schedules',
+    'They vote for eight-hour shifts. All ten keep their jobs and accept a smaller profit to share')
+},[
+  'Compare a second version of the same decision. Suppose the owner was willing to sell and the workers could finance a purchase before anyone was dismissed. Keep the same machines, customers, order and wage per person. The cooperative still faces exactly the same limit on sales. Its members accept a smaller surplus after wages in exchange for keeping all ten employed. They could also vote differently.',
+  'That separates two questions. Customers determine how much cloth they will buy at a price. Ownership helps determine who can decide how to make it. A cooperative is one way of giving workers lasting control. The case for it depends on a view about how power should be shared.',
+  'Marx argued for common ownership across society. A single worker-owned firm can operate inside capitalism. The idea of cooperative ownership was already being tried when Marx was a child.'
 ], 'social property');
 
 slide(change,'Socialism before Marx','ownership','owen',{
-  ...ledger('The workers','On the market','Cooperative members'), date:'1825', exhibit:picture('owen','Robert Owen’s proposed cooperative community'),
+  date:'1825', exhibit:picture('owen','Robert Owen’s proposed cooperative community'),
   ...answer(
-    'Robert Owen bought New Harmony, Indiana, to build a cooperative community',
-    'Karl Marx was six years old',
-    'Owen hoped others would follow. Marx doubted owners would give up power voluntarily')
+    'Robert Owen bought New Harmony, Indiana, to build a cooperative community. Marx was six',
+    'Socialists wanted workers or the public to control production across the economy',
+    'Owen hoped others would follow his example. Marx doubted owners would give up power voluntarily')
 },[
-  'The illustration shows a plan for a cooperative community. The three facts below it still describe our example mill. Owen was trying to change life across a whole community. Charles Fourier and Henri de Saint-Simon also proposed alternatives to industrial capitalism.',
+  'The illustration shows a plan for a cooperative community. Owen was trying to change life across a whole community. Charles Fourier and Henri de Saint-Simon also proposed alternatives to industrial capitalism.',
   'Marx and Engels shared their concern about poverty. They wanted to explain where workers might find the power to change who owned industry. Engels called their approach scientific socialism.',
   'Marx spent much more time examining capitalism than describing the daily decisions of a future society. Socialists who agreed with him could still disagree about how to get there.'
 ], 'harmony owen marx social');
@@ -248,7 +315,7 @@ slide(reform,'Democratic socialism','ownership','workers',{
     'Democratic socialists seek <b>worker or public control</b>',
     'A government could help weavers buy the mill and compete for customers')
 },[
-  'Return to the other answer to our original dispute. Instead of seizing the state, workers win elections. Think back to the cooperative we saw earlier. Its members could hire a manager, vote to replace the manager and decide what to do with the surplus.',
+  'Return to the reform side of the debate. Our cooperative depended on the owner agreeing to sell and ten weavers finding enough money. An elected government could give workers a right to bid when a mill goes up for sale and offer loans to finance the purchase.',
   'Democratic socialists differ over the balance between cooperatives, public ownership and planning. What unites them here is the aim of extending democratic control into the economy.',
   'Suppose the workers get a different offer. They could win a union contract, better pay and guaranteed healthcare while the shareholders keep the mill. Would that be enough?'
 ], 'social ed democracy');
@@ -344,11 +411,11 @@ slide('Conclusion','Who gets the time back?', 'end','return',{
   explanation:bullets(
     '<b>Shorter hours</b> give weavers time at home',
     '<b>Public healthcare</b> gives them security when they get sick',
-    '<b>Owning the mill</b> gives them the final say when a faster loom arrives'),
-  choice:'More cloth or more time off?'
+    '<b>Owning the mill together</b> gives them a vote on how to divide the remaining work'),
+  choice:'Eight jobs or ten shorter shifts?'
 
 },[
-  'At the beginning we asked what would make it possible to leave at six instead of eight. Now imagine the weavers voting on a new loom. Do they make more cloth, or do they use the time they save to go home earlier?',
+  'Remember the 120-metre order. The machines can tell us it takes 80 hours of work. They cannot tell us whether two people lose their jobs or ten people get two hours back. That choice depends on who has the power to decide and what they value.',
   'Marxism explains why ownership gives people power. Socialists want that power to rest with workers or the public. In Marx’s higher communism, classes and the state disappear.',
   'If the factory stays private, there are still big choices to make. Erhard wanted competition to spread prosperity. Social democrats wanted bargaining power and public services to spread it further. A country can use both.'
 ], 'marx social gotha kas spd');

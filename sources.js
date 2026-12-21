@@ -71,6 +71,10 @@ const sources = {
     "Marx, Capital, vol. I, chapter 10",
     "https://www.marxists.org/archive/marx/works/1867-c1/ch10.htm"
   ],
+  "machinery": [
+    "Marx, Capital, vol. I, chapter 15, Machinery and Modern Industry, §§3, 7",
+    "https://www.marxists.org/archive/marx/works/1867-c1/ch15.htm"
+  ],
   "capital": [
     "Marx, Capital, vol. I, chapter 32",
     "https://www.marxists.org/archive/marx/works/1867-c1/ch32.htm"
