@@ -151,7 +151,7 @@ function reconcile(i,previous) {
   markTab(surface,i);
   if(animate){
     for(const el of entering) {
-      const photo=el.matches('.exhibit,.model,.yarn,.hours');
+      const photo=el.matches('.exhibit,.model,.rival,.yarn,.hours');
       const delay=photo?0:el.matches('.heading,.context,.mast')?115:185;
       const a=el.animate([
         {opacity:0,translate:'0 '+(photo?0:(back?-7:7))+'px'},

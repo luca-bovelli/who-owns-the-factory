@@ -45,12 +45,12 @@ button:disabled{opacity:.3;cursor:default}
 .context i{position:absolute;left:var(--pos);width:var(--length);height:.155cqw;bottom:-.37cqw;background:var(--accent);transition:left .44s var(--curve),width .44s var(--curve)}
 
 /* Studio scenes. Full-resolution transparent renders with independent cast shadows. */
-.model,.yarn,.hours{aspect-ratio:1;pointer-events:none}
-.model img,.hours img,.yarn img{position:relative;object-fit:contain}
-.model:before,.model:after,.yarn:before{content:"";position:absolute;background:#432612;mix-blend-mode:multiply;pointer-events:none}
-.model:before{width:58%;height:32%;left:21%;bottom:20%;transform:rotate(13deg) skewX(-42deg);filter:blur(1.35cqw);opacity:.24}
-.model:after{width:60%;height:33%;left:20%;bottom:21%;transform:rotate(12deg) skewX(-39deg);filter:blur(3cqw);opacity:.13;z-index:-1}
-.model img{filter:drop-shadow(.12cqw .38cqw .27cqw #4b33183a)}
+.model,.rival,.yarn,.hours{aspect-ratio:1;pointer-events:none}
+:is(.model,.rival,.hours,.yarn) img{position:relative;object-fit:contain}
+:is(.model,.rival,.yarn):before,:is(.model,.rival):after{content:"";position:absolute;background:#432612;mix-blend-mode:multiply;pointer-events:none}
+:is(.model,.rival):before{width:58%;height:32%;left:21%;bottom:20%;transform:rotate(13deg) skewX(-42deg);filter:blur(1.35cqw);opacity:.24}
+:is(.model,.rival):after{width:60%;height:33%;left:20%;bottom:21%;transform:rotate(12deg) skewX(-39deg);filter:blur(3cqw);opacity:.13;z-index:-1}
+:is(.model,.rival) img{filter:drop-shadow(.12cqw .38cqw .27cqw #4b33183a)}
 .yarn:before{inset:60% 21% 19% 23%;border-radius:100%;opacity:.28;filter:blur(1.45cqw)}
 .yarn img{filter:drop-shadow(.35cqw .38cqw .35cqw #31180730)}
 .cover,.end{background-image:radial-gradient(ellipse at 65% 30%,#fffdfa90 15%,transparent 80%),linear-gradient(170deg,transparent 58%,#d1c9b860)}
@@ -115,7 +115,7 @@ h1 span{color:var(--accent)}
 .production .points{gap:.65em}
 .production .model,.rival{left:14.5cqw;top:22.15cqw;width:23cqw}
 .production .model,.ownership .model{transition:width .65s var(--curve),top .65s var(--curve),left .65s var(--curve)}
-.rival{left:62.5cqw;aspect-ratio:1;filter:saturate(.07) drop-shadow(.3cqw .8cqw .7cqw #37261d31)}
+.rival{left:62.5cqw}
 .cloth{left:5cqw;top:48.6cqw;width:90cqw;display:grid;grid-template-columns:1fr 1fr;gap:6cqw}
 .ourOutput,.theirOutput,.ourMill,.theirMill{top:45.25cqw;font-size:1.65cqw;font-weight:570;font-variant-numeric:tabular-nums}
 .ourMill{left:5cqw}

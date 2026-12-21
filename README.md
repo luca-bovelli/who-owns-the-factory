@@ -27,6 +27,6 @@ Edit the slide text and presenter cues in `slides.js`, references in `sources.js
 
 ## Credits
 
-The mill, clock and thread spools are original 3D models rendered in Blender. The clock marks elapsed hours. Its short and long hands frame the highlighted interval. CSS blends between 19 lighting angles from Blender as the hands rotate over the SVG dial.
+Both mills, the clock and the thread spools are original 3D models rendered in Blender. The clock marks elapsed hours. Its short and long hands frame the highlighted interval. CSS blends between 19 lighting angles from Blender as the hands rotate over the SVG dial.
 
 The notes link to historical sources and to the originals of the cropped, toned archival photographs and illustrations. The Stockholm photograph by kaimar and Shanghai photograph by xiquinhosilva are available under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The Newsreader and Instrument Sans font licenses are in `assets`. The [Lucide](https://lucide.dev/) icons in `icons.js` are covered by [their license](assets/lucide-LICENSE.txt).

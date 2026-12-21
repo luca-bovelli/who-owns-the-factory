@@ -101,7 +101,7 @@ slide(analysisSection,'The 10-hour day','mill','ten',{
 // actual production only when both mills choose to run the full shift.
 const market='Cloth production and sales';
 const mills={
-  ...factory,rival:studio('mill','The rival textile mill'),
+  ...factory,rival:studio('rival','The rival mill with a pitched roof and one chimney'),
   ourMill:'Our mill',theirMill:'Rival mill',
   cloth:'<div class="bolt"><i></i></div>'.repeat(2)
 };
