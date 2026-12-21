@@ -2,7 +2,7 @@
 
 [Open the presentation](https://luca-bovelli.github.io/who-owns-the-factory/)
 
-A 28-slide, fixed 16∶9 illustrated talk about Marxism, socialism, communism, social democracy and Germany’s social market economy. The factory example connects changes in working conditions with questions about ownership and political power.
+A 23-slide, fixed 16∶9 illustrated talk about Marxism, socialism and communism. Ten weavers face two questions. Who owns the mill, and how should people share the cloth it makes?
 
 ## Presenting
 
@@ -19,7 +19,7 @@ Click a black margin above, below or beside the slide for a floating toolbar. On
 
 Slides 1–5 follow the weavers’ dispute over hours and wages. Slides 6–9 follow two mills as they invest in faster looms and overestimate demand. The figures are hypothetical. Each bundle represents ten metres. Red marks new capacity on slides 7 and 8, then unsold cloth on slide 9. Slides 10–14 ask who decides between layoffs and shorter shifts, then explore how ownership might change.
 
-Slides 15–17 follow the revolutionary argument and show how two households fare under different rules for sharing cloth. Slides 18–20 examine the Soviet Union and China. Slides 21–23 return to democratic reform. Slides 24–26 compare German approaches to competition and welfare. Slides 27–28 compare the terms and return to the original dispute.
+Slides 15–17 follow the revolutionary argument and show how two households fare under different rules for sharing cloth. Slides 18–20 examine the Soviet Union and China. Slides 21–22 cover democratic reform. Slide 23 shows socialism and communism side by side, using Lenin’s terms for Marx’s two phases.
 
 ## Editing
 
@@ -29,7 +29,7 @@ Edit the slide text and presenter cues in `slides.js`, references in `sources.js
 
 ## Credits
 
-Both mills, the clock, folded cloth, wooden figures and thread spools are original 3D models rendered in Blender. The clock marks elapsed hours. Its short and long hands frame the highlighted interval. CSS blends between 19 lighting angles from Blender as the hands rotate over the SVG dial.
+Both mills, the clock, folded cloth and wooden figures are original 3D models rendered in Blender. The clock marks elapsed hours. Its short and long hands frame the highlighted interval. CSS blends between 19 lighting angles from Blender as the hands rotate over the SVG dial.
 
 The constitution cover and quotation on slide 18 come from the [1977 English edition published by Novosti Press Agency](https://www.marxists.org/history/ussr/government/constitution/1977/constitution-ussr-1977.pdf).
 

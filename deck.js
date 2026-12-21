@@ -46,7 +46,7 @@ const mounted=new Map();
 const ease='cubic-bezier(.22,.74,.19,1)';
 const find=state=>slides.findIndex(s=>s.state===state);
 const topicIcons={day:'clock-3',twelve:'coins',orders:'cog',many:'store',jobs:'clock-3',control:'factory',cooperative:'users-round',owen:'book-open',
-  lower:'megaphone',workers:'vote',spd:'handshake',erhard:'scale',policy:'columns-3'};
+  lower:'megaphone',workers:'vote'};
 const chapters=[
   {start:'opening',label:'Political economy'},
   {start:'day',label:'Marx and capitalism',tabs:[
@@ -56,9 +56,7 @@ const chapters=[
   {start:'method',label:'Political change'},
   {start:'lower',label:'Political change',tabs:[
     ['lower','Revolution'],['workers','Reform']]},
-  {start:'spd',label:'Markets and welfare',tabs:[
-    ['spd','Social democracy'],['erhard','Social market economy'],['policy','Comparison']]},
-  {start:'all',label:'Summary'}
+  {start:'all',label:'Marx’s two phases in Lenin’s terms'}
 ];
 function chapter(i){
   return chapters.filter(c=>find(c.start)<=i).at(-1);
@@ -94,7 +92,7 @@ function make(item) {
 function setScene(el,i) {
   const s=slides[i];
   el.className='screen '+s.scene+' '+s.state;
-  el.dataset.tone=['method','lower','contribution','higher','ussr','soviet','china','spd','erhard','sweden'].includes(s.state)
+  el.dataset.tone=['method','lower','contribution','higher','ussr','soviet','china'].includes(s.state)
     ?'dark':s.state==='owen'?'parchment':'ivory';
   el.setAttribute('aria-label',`${i+1} of ${n}. ${s.title}`);
   el.setAttribute('aria-roledescription','slide');

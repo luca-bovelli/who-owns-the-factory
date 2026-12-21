@@ -10,7 +10,6 @@ const picture = (key, alt='') =>
   `<img draggable="false" src="assets/${key}.webp" data-credit="${key}" alt="${alt}">`;
 const studio = (key,alt) => `<img draggable="false" src="assets/${key}.webp" alt="${alt}">`;
 const factory = {model:studio('mill','A scale model of the textile mill')};
-const spools = {yarn:studio('spools','Three wooden spools of cotton thread')};
 const bullets = (...points) =>
   '<ul class="points">'+points.map(point=>`<li><span>${point}</span></li>`).join('')+'</ul>';
 const answer = (...points) => ({explanation:bullets(...points)});
@@ -44,10 +43,10 @@ const work = 'Work and wages';
 
 slide('Political economy','Who owns the factory?', 'cover','opening',{
   ...factory,
-  opening: '<h1>Who owns<br>the factory<span>?</span></h1><p>Marxism, socialism, communism<br>and the modern market economy</p>'
+  opening: '<h1>Who owns<br>the factory<span>?</span></h1><p>Marxism, socialism and communism</p>'
 },[
   'Imagine a faster loom arrives at your mill. You could all finish earlier. Or two of you could lose your jobs. Who gets to choose?',
-  'We’ll follow ten weavers through that decision. First we need to see why they wanted a shorter day and why the owner resisted.'
+  'We’ll follow ten weavers through that decision. Socialists asked who should own the factory. Marx also asked how people would share its output under communism. We’ll start with what the weavers can change while the mill is still private.'
 ], 'marx social');
 
 slide(work,'The 12-hour day','mill','day',{
@@ -200,7 +199,7 @@ slide(change,'Who decides whose job goes?','ownership','control',{
 slide(change,'A worker-owned mill','ownership','cooperative',{
   ...authority,owner:'The weavers',decision:'All ten weavers',
   ...answer(
-    'Suppose the weavers believe everyone whose job is at stake deserves <b>a vote</b>',
+    'The weavers want <b>a vote</b> on decisions that could cost them their jobs',
     'If they buy the mill together, they can give each member one vote on the two schedules',
     'They vote for eight-hour shifts. All ten keep their jobs and accept a smaller profit to share')
 },[
@@ -213,7 +212,7 @@ slide(change,'Socialism before Marx','ownership','owen',{
   date:'1825', exhibit:picture('owen','Robert Owen’s proposed cooperative community'),
   ...answer(
     'Robert Owen bought New Harmony, Indiana, to build a cooperative community. Marx was six',
-    'Socialists wanted workers or the public to control production across the economy',
+    'One cooperative can exist under capitalism. <b>Socialism</b> extends worker or public control across the economy',
     'Owen hoped others would follow his example. Marx doubted owners would give up power voluntarily')
 },[
   'The illustration shows a plan for a cooperative community. Owen was trying to change life across a whole community. Charles Fourier and Henri de Saint-Simon also proposed alternatives to industrial capitalism.',
@@ -242,7 +241,7 @@ slide(phases,'Who takes over the mills?','history','lower',{
   ...answer(
     'Our cooperative needed an owner willing to sell',
     'Lenin wanted a <b>workers’ state</b> to take control of industry, even if owners refused',
-    'Once the mills belong to everyone, how should people share the cloth?'),
+    'If the mills belong to everyone, how should people share the cloth?'),
   passage:'“The means of production belong to the whole of society.”<small>Vladimir Lenin, <i>The State and Revolution</i>, 1917</small>'
 },[
   'Go back to the ten weavers. Buying one mill together depended on a willing seller and enough money. Lenin expected owners to resist a transfer across the whole economy. He argued that workers would have to seize political power first.',
@@ -259,7 +258,7 @@ const households={
 slide(phases,'Lenin’s idea of socialism','allocation','contribution',{
   ...households,
   ...answer(
-    'Marx described two phases of common ownership. Lenin called the first <b>socialism</b>',
+    'Marx described two phases of communist society. Lenin called the first <b>socialism</b>',
     'After setting aside goods for shared needs, society divides the rest according to <b>work contributed</b>',
     'Two weavers do equal work and get equal shares. One has two children to clothe'),
   singleAmount:'1 bundle',familyAmount:'1 bundle'
@@ -272,7 +271,7 @@ slide(phases,'Lenin’s idea of socialism','allocation','contribution',{
 slide(phases,'Marx’s idea of communism','allocation','higher',{
   ...households,
   ...answer(
-    'In the higher phase, the mills still belong to everyone. Now there’s enough cloth for all',
+    'In <b>full communism</b>, the mills still belong to everyone. Now they can make enough for all',
     'Each household takes what it <b>needs</b>. The family gets another bundle without working longer',
     'With no class left to rule over another, Marx expected the state to <b>wither away</b>'),
   singleAmount:'1 bundle',familyAmount:'2 bundles'
@@ -343,94 +342,26 @@ slide(reform,'Social democracy','ownership','bargain',{
     'Taxes fund healthcare and education for everyone')
 },[
   'Notice which facts changed. In this version the original shareholders keep their shares. The union now negotiates with management. The mill still sells its cloth on the same market.',
-  'In everyday politics these movements overlap. Both can campaign for universal healthcare. A useful way to distinguish their goals is to ask whether they would still want to change ownership once those reforms succeed.'
-], 'democracy social spd');
+  'Both movements can support better pay and public services. What separates them here is whether they want to change who owns the mill. That is the broad meaning of socialism. Now return to Lenin’s more specific use of that word. If we take common ownership as given, what still separates socialism from communism?'
+], 'democracy social');
 
-slide(reform,'Is Sweden socialist?','ownership','sweden',{
-  ...privateMill,
-  question:label('heart-pulse','Healthcare funded by'),
-  decision:'Taxpayers', exhibit:picture('sweden','Stockholm waterfront'),
-  ...answer(
-    'Sweden has a <b>mixed market economy</b>',
-    'Strong unions and tax-funded healthcare coexist with private firms like Spotify',
-    'Sharing healthcare costs leaves ownership of the mill unchanged')
+// Hold household, work and ownership constant. Change only the distribution
+// rule and the institutions each phase is supposed to require.
+const phaseColumn=(title,phase,bundles,rule,state)=>
+  `<h3>${title}</h3><span>${phase}</span>
+   <div class="example" aria-hidden="true">${households.family}
+     <div class="share">${'<i></i>'.repeat(bundles)}</div>
+   </div>${bullets(rule,state)}`;
+
+slide(phases,'Society owns the mills in both phases','finale','all',{
+  socialism:phaseColumn('Socialism','Lower phase',1,
+    '<b>By contribution.</b> Equal work earns equal shares. The weaver with two children gets one bundle',
+    'The state still enforces the rules for sharing goods'),
+  communism:phaseColumn('Communism','Higher phase',2,
+    '<b>By need.</b> There’s enough for everyone. The same family gets the two bundles it needs',
+    'Class divisions disappear and the state withers away')
 },[
-  'The mill is still our example. Imagine its employees getting medical treatment through the public system. They have more security if they fall ill. Their employer has exactly the same shareholders as before.',
-  'Denmark and Norway also combine public services with private firms. The Nordic countries differ in how much the state owns. Large welfare budgets alone cannot tell you who controls production.'
-], 'nordic welfare spotify social');
-
-const germany='Germany’s market economy';
-slide(germany,'The SPD and markets','ownership','spd',{
-  ...privateMill, sale:'Firms compete on price', exhibit:picture('spinning','Spinning room at Magnolia Cotton Mills'), date:'1959',
-  ...answer(
-    'Germany’s <b>Social Democratic Party</b> backed competition to limit corporate power',
-    'Public ownership remained an option if competition failed',
-    '“As much competition as possible, as much planning as necessary.”'),
-  citation:'SPD programme, Bad Godesberg, 1959'
-},[
-  'The SPD broadened its appeal beyond industrial workers. Its Bad Godesberg programme supported markets where competition was real, alongside bargaining rights and a fairer distribution of wealth.',
-  'The German text on page 14 reads “Wettbewerb soweit wie möglich – Planung soweit wie nötig!” The English wording here is a translation.',
-  'This brought the SPD closer to an idea West Germany’s economics minister, Ludwig Erhard, had already championed. He arrived there from a different direction.'
-], 'spd democracy');
-
-slide(germany,'The social market economy','ownership','erhard',{
-  ...privateMill, sale:'Firms must compete',
-  ...answer(
-    'Ludwig Erhard wanted competition to lower prices',
-    'Mills that fix prices together deny buyers those savings',
-    'In the <b>Soziale Marktwirtschaft</b>, the state protects competition and provides a safety net'),
-  exhibit:picture('erhard','Ludwig Erhard'),
-  book:'<strong lang="de">Wohlstand für alle</strong><span>Prosperity for all</span><small>Ludwig Erhard, 1957</small>'
-},[
-  'The German term is Soziale Marktwirtschaft. Alfred Müller-Armack coined it. Ludwig Erhard made it central to postwar economic policy. He described the goal as Wohlstand für alle, prosperity for all.',
-  'Ordoliberals such as Walter Eucken worried about both private cartels and state control over production. They wanted the state to protect the conditions for open competition. Germans call that Ordnungspolitik.',
-  'Subsidiarity favours help close to the person where possible. Market conformity means arranging support in ways that preserve price incentives. What if prices fall and a family still can’t afford a shirt?'
-], 'kas erhard');
-
-const policyLeft = 'Social democracy';
-const policyRight = 'Social market economy';
-slide(germany,'Why is a shirt out of reach?','comparison','policy',{
-  ...spools, intro:bullets(
-    'A shirt can cost too much if pay is low or firms fix prices',
-    'Germany tackles both problems with a mix of policies'),
-  rowNames:label('search','Problem')+label('settings-2','Remedy')+label('equal','Unchanged'),
-  leftName:policyLeft, rightName:policyRight,
-  leftOwner:'Family income too low',rightOwner:'Mills fixing prices',
-  leftGoods:'Wage bargaining or family benefits',rightGoods:'Break up cartels and let new firms compete',
-  leftState:'The mill can stay private',rightState:'The mill can stay private'
-},[
-  'A family can face both problems. Breaking a cartel may make shirts cheaper. A household that has lost an income may still need help.',
-  'Social democrats also oppose cartels. Supporters of the social market economy also support social protection. West Germany’s institutions reflect contributions from both traditions.',
-  'The SPD came from the labour movement. Its emphasis on bargaining and redistribution helps explain why a social democrat might look first at income. Erhard’s starting point was economic liberalism and effective competition.'
-], 'spd kas erhard democracy');
-
-const matrix = [
-  ['','Marxism','Socialism','Communism',policyLeft,policyRight],
-  [label('lightbulb','Main idea'),'An explanation of capitalism','Social control of production','Marx’s higher phase','Markets with broad social rights','Erhard’s competitive order'],
-  [label('factory','Ownership'),'Asks who holds power','Workers or the public','Everyone in common','Mostly private','Mostly private'],
-  [label('shirt','Distribution'),'Explains markets and crises','Markets or planning','By need, without money','Markets and public services','Competitive prices'],
-  [label('landmark','The state'),'Often protects the ruling class','Its role varies by model','It withers away','Regulates and redistributes','Stops cartels and provides a safety net'],
-  [label('target','Central concern'),'Conflict between classes','Who controls production','Meeting everyone’s needs','Sharing gains and risks','Prosperity through competition']
-];
-slide('Comparison','Five views of ownership','matrix','all',{
-  summary:`<table>${matrix.map((row,i)=>'<tr>'+row.map((cell,j)=>!i||!j?`<th scope="${i?'row':'col'}">${cell}</th>`:`<td>${cell}</td>`).join('')+'</tr>').join('')}</table>`,
-
-},[
-  'Start with the highlighted row. Marxism asks how ownership gives people power. Socialism puts production under social control. Marx’s higher phase of communism adds distribution by need in a classless society.',
-  'The two columns on the right accept a large private sector. Think of the shirt. Is the family’s pay too low, or are the mills keeping prices high?',
-  'Think back to the weaver. We can now distinguish ownership from changes to hours, wages or public services.'
-], 'marx social democracy gotha lenin spd kas');
-
-slide('Conclusion','Who gets the time back?', 'end','return',{
-  ...factory,
-  explanation:bullets(
-    '<b>Shorter hours</b> give weavers time at home',
-    '<b>Public healthcare</b> gives them security when they get sick',
-    '<b>Owning the mill together</b> gives them a vote on how to divide the remaining work'),
-  choice:'Eight jobs or ten shorter shifts?'
-
-},[
-  'Remember the 120-metre order. The machines can tell us it takes 80 hours of work. They cannot tell us whether two people lose their jobs or ten people get two hours back. That choice depends on who has the power to decide and what they value.',
-  'Marxism explains why ownership gives people power. Socialists want that power to rest with workers or the public. In Marx’s higher communism, classes and the state disappear.',
-  'If the factory stays private, there are still big choices to make. Erhard wanted competition to spread prosperity. Social democrats wanted bargaining power and public services to spread it further. A country can use both.'
-], 'marx social gotha kas spd');
+  'Here socialism means the lower phase in Lenin’s terminology. Socialism as a wider political tradition includes many other views of ownership, markets and the state.',
+  'Look at the same weaver twice. The family has two children in both cases and the weaver contributes the same work. In the first phase the individual share depends on that contribution. In the higher phase abundance makes it possible to give the household what it needs.',
+  'We started by asking who owns the factory. In both of these phases the answer is everyone. The next question is what entitles someone to the cloth they helped make. Is it how much work they did or how much cloth they need?'
+], 'gotha lenin engels social');
