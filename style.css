@@ -44,21 +44,33 @@ button:disabled{opacity:.3;cursor:default}
 .context button[aria-current=page] .icon{color:var(--accent)}
 .context i{position:absolute;left:var(--pos);width:var(--length);height:.155cqw;bottom:-.37cqw;background:var(--accent);transition:left .44s var(--curve),width .44s var(--curve)}
 
-/* Studio scenes. Full-resolution transparent renders with independent cast shadows. */
-.model,.rival,.yarn,.hours{aspect-ratio:1;pointer-events:none}
-:is(.model,.rival,.hours,.yarn) img{position:relative;object-fit:contain}
-:is(.model,.rival,.yarn):before,:is(.model,.rival):after{content:"";position:absolute;background:#432612;mix-blend-mode:multiply;pointer-events:none}
-:is(.model,.rival):before{width:58%;height:32%;left:21%;bottom:20%;transform:rotate(13deg) skewX(-42deg);filter:blur(1.35cqw);opacity:.24}
-:is(.model,.rival):after{width:60%;height:33%;left:20%;bottom:21%;transform:rotate(12deg) skewX(-39deg);filter:blur(3cqw);opacity:.13;z-index:-1}
-:is(.model,.rival) img{filter:drop-shadow(.12cqw .38cqw .27cqw #4b33183a)}
-.yarn:before{inset:60% 21% 19% 23%;border-radius:100%;opacity:.28;filter:blur(1.45cqw)}
-.yarn img{filter:drop-shadow(.35cqw .38cqw .35cqw #31180730)}
+/* The foundation is centred at 46% of each render. Leave room for the cast shadow. */
+.model,.rival,.hours{aspect-ratio:1;pointer-events:none}
+.hours img{position:relative;object-fit:contain}
+:is(.model,.rival) img{position:absolute;width:132%;height:auto;left:-10.72%;top:-5.44%}
 .cover{background-image:radial-gradient(ellipse at 65% 30%,#fffdfa90 15%,transparent 80%),linear-gradient(170deg,transparent 58%,#d1c9b860)}
 .cover .model{width:60cqw;left:40.7cqw;top:1.1cqw}
 .cover>.opening{top:16.05cqw;left:5cqw}
 h1{font-size:7.34cqw;line-height:1.015;letter-spacing:-.056em}
 h1 span{color:var(--accent)}
 .cover p{margin-top:3.2cqw;color:var(--soft);font-size:1.88cqw;line-height:1.33;letter-spacing:-.024em}
+
+/* The three section openers use the same cut-paper composition. */
+.screen.section{--sheet:#b5300e;color:#fff9ed;background-image:linear-gradient(112deg,#9f2407,#d44113)}
+.section .exhibit{bottom:0;right:0;width:100%;height:auto;z-index:-1}
+.section .exhibit img{height:auto}
+.section .heading,.section .subtitle{left:5cqw}
+.section .heading{font-size:9.4cqw;line-height:1;letter-spacing:-.06em;top:8cqw}
+.section .subtitle{top:19.2cqw;font:italic 440 3.65cqw/1.1 var(--serif);letter-spacing:-.028em}
+.marxism .exhibit{width:45cqw;right:4.6cqw}
+.marxism .heading{top:19.5cqw;font-size:11.2cqw}
+.marxism .subtitle{top:32.6cqw}
+.communism .exhibit{bottom:-16cqw;right:-8cqw;width:114cqw}
+.communism .heading{top:6.4cqw}
+.communism .subtitle{top:17.5cqw}
+.paths .heading{font-size:8.45cqw}
+.paths .subtitle{top:18.3cqw}
+.paths .exhibit{bottom:-13.6cqw}
 
 /* The dial is shared across the four stages of the working-day dispute. */
 .hours{width:45.7cqw;left:27.15cqw;top:8.03cqw;filter:drop-shadow(.18cqw .55cqw .35cqw #2b150c40) drop-shadow(.8cqw 1.8cqw 1.6cqw #341e102e)}
@@ -69,14 +81,14 @@ h1 span{color:var(--accent)}
 .hours{--start:12;--finish:12;--sweep:.86s var(--curve);transition:--start var(--sweep),--finish var(--sweep)}
 .mill{--time-off:#73716b}
 .dial .offHours{fill:var(--time-off)}
-.conflict .hours{--start:10}
+:is(.conflict,.struggle) .hours{--start:10}
 :is(.twelve,.ten) .hours{--start:6}
 .ten .hours{--finish:10}
 .dial .marks path{stroke:#faf7ed}
 .dial text{font:610 50px Instrument;text-anchor:middle;dominant-baseline:central;fill:#faf7ed;letter-spacing:-.03em}
 .dial .earned{stroke:#262623;stroke-dasharray:calc(var(--start)*1px) 12}
 .dial .surplus{stroke:#d8390e;stroke-dasharray:calc((var(--finish) - var(--start))*1px) 12;stroke-dashoffset:calc(var(--start)*-1px);transition:stroke .38s}
-:is(.day,.conflict) .dial .surplus{stroke:var(--time-off)}
+:is(.day,.conflict,.struggle) .dial .surplus{stroke:var(--time-off)}
 /* The atlas holds 19 Blender exposures, one per 10 degrees from 6 to 12.
    Rotate continuously, blending neighbouring exposures under a fixed light. */
 .movement,.hand{position:absolute;inset:0}
@@ -90,11 +102,11 @@ h1 span{color:var(--accent)}
 }
 .hand:before,.hand:after{
   content:"";position:absolute;left:47.65625%;top:22.65625%;width:4.6875%;height:28.125%;
-  background:url(assets/hands.webp) no-repeat 100% 0 / 1900% 100%;
+  background:url(assets/hands.webp?v=13) no-repeat 100% 0 / 1900% 100%;
   background-position-x:calc(var(--frame)*100%/18);
 }
 .hand:after{background-position-x:calc((var(--frame) + 1)*100%/18);opacity:0;opacity:calc(var(--sample) - var(--frame))}
-.pin{position:absolute;inset:45.3125%;background:url(assets/pivot.webp) center/contain no-repeat;filter:drop-shadow(.08cqw .17cqw .15cqw #0d0705aa)}
+.pin{position:absolute;inset:45.3125%;background:url(assets/pivot.webp?v=13) center/contain no-repeat;filter:drop-shadow(.08cqw .17cqw .15cqw #0d0705aa)}
 .hours:after{content:"";position:absolute;inset:13.2%;border-radius:50%;box-shadow:inset .16cqw .38cqw .9cqw #0d090558;background:linear-gradient(145deg,#fff1,transparent 58%,#0001);pointer-events:none}
 .readout{display:grid;place-items:center;color:#faf7ed;left:15%}
 .readout strong{position:absolute;top:48.2%;transform:translateY(-50%);line-height:1;font-size:3.85cqw;letter-spacing:-.047em;font-weight:600;transition:opacity .32s,translate .6s var(--curve)}
@@ -106,21 +118,24 @@ h1 span{color:var(--accent)}
 .mill .heading span{white-space:nowrap}
 .mill:is(.day,.ten) .heading{text-wrap:initial;width:24.25cqw}
 .mill.conflict .heading{width:21cqw}
+.mill:is(.struggle,.twelve) .heading{color:var(--red);font-size:5.25cqw;top:16.55cqw;line-height:.98}
+.production.glut .heading{color:var(--red);font-size:5.4cqw;top:11.2cqw;width:46cqw}
 .mill .explanation{top:16.3cqw;right:4.85cqw;width:22.95cqw;font-size:1.69cqw;line-height:1.33}
 .mill .points{gap:1.45em}
 .firstHalf,.secondHalf{left:5cqw;width:19.8cqw;top:33.15cqw;display:flex;align-items:center;font-size:1.55cqw;gap:.65em;font-weight:520}
 .secondHalf{top:36.55cqw;color:var(--accent)}
-.conflict .secondHalf{color:#565550}
-.conflict .secondHalf:before{background:var(--time-off)}
+:is(.conflict,.struggle) .secondHalf{color:#565550}
+:is(.conflict,.struggle) .secondHalf:before{background:var(--time-off)}
 .firstHalf b,.secondHalf b{margin-left:auto;font-variant-numeric:tabular-nums}
 .firstHalf:before,.secondHalf:before{content:"";height:.76em;width:.76em;background:currentColor}
 /* Two mills, facing one shared daily order level. */
 .production .heading{left:5cqw;top:9.4cqw;width:42cqw;font-size:4.15cqw}
 .production .explanation{left:53cqw;top:9.6cqw;width:42cqw;font-size:1.56cqw}
 .production .points{gap:.65em}
-.production .model,.rival{left:3.75cqw;top:23.65cqw;width:23.5cqw}
+.production .model,.rival{left:3.75cqw;top:24.48cqw;width:23.5cqw;height:21cqw}
 .production .model,.ownership .model{transition:width .65s var(--curve),top .65s var(--curve),left .65s var(--curve)}
 .rival{left:72.75cqw}
+.production :is(.model,.rival) img{top:-1.28cqw}
 .ourOutput,.theirOutput,.ourMill,.theirMill,.scaleKey{top:47cqw;font-size:1.8cqw;line-height:1.15;font-weight:590;text-align:center;font-variant-numeric:tabular-nums}
 .ourMill,.theirMill{width:23.5cqw}
 .ourMill{left:3.75cqw}
@@ -130,22 +145,20 @@ h1 span{color:var(--accent)}
 .theirOutput{right:27.5cqw}
 .production em{display:block;font:560 1.49cqw/1.6 Instrument;color:var(--accent)}
 .scaleKey{width:14cqw;left:43cqw;top:47.35cqw;font-size:1.29cqw;color:var(--soft);font-weight:500}
-.cloth{--pitch:1.25cqw;--order:12;--fold-depth:1.08cqw;left:27.5cqw;bottom:12.05cqw;width:45cqw;height:21.5cqw;pointer-events:none}
-.stack{position:absolute;bottom:0;left:.6cqw;width:13.8cqw;filter:drop-shadow(.18cqw .38cqw .42cqw #41281326)}
-.stack:nth-child(2){left:auto;right:.6cqw;transform:scaleX(-1)}
-.stack:before{content:"";position:absolute;inset:-1.22cqw 1cqw -.15cqw;border-radius:50%;background:#3a261673;filter:blur(.5cqw)}
+.cloth{--pitch:1.15cqw;--order:12;left:27.5cqw;bottom:13.1cqw;width:45cqw;height:19.2cqw;pointer-events:none}
+.stack{position:absolute;bottom:0;left:1.2cqw;width:12.6cqw}
+.stack:nth-child(2){left:auto;right:1.2cqw}
+/* One projected floor for the four objects, behind the persistent mill. */
+.cloth:before{content:"";position:absolute;z-index:-1;left:-27.5cqw;bottom:-7.35cqw;width:100cqw;height:33cqw;background:url(assets/floor.webp) center/100% 100% no-repeat}
 /* The atlas contains three folds of the same cloth, each in charcoal and red. */
-.stack i{position:absolute;left:0;bottom:calc(var(--level)*var(--pitch) + var(--lift,0cqw) - .81cqw);width:100%;aspect-ratio:480/132;
-  transform:skewY(-3.5deg);
+.stack i{position:absolute;left:0;bottom:calc((var(--level) + .5)*var(--pitch) - 2.9cqw);width:100%;aspect-ratio:480/221;
   --fold:0%;--delay:max(0ms,calc((var(--level) - 10)*64ms));
-  filter:drop-shadow(0 .19cqw .13cqw #1b100b66);
+  filter:drop-shadow(.04cqw .14cqw .11cqw #1b100b73);
   transition:opacity .26s var(--delay),translate .46s var(--curve) var(--delay)}
 .stack i:nth-child(3n+2){--fold:50%;left:.14cqw}
 .stack i:nth-child(3n){--fold:100%;left:-.09cqw}
 .stack i:nth-child(5n){left:-.21cqw}
-/* Leave the top surface of bundle 12 below the rule, even at full output. */
-.stack i:nth-child(n+13){--lift:var(--fold-depth)}
-.stack i:before,.stack i:after{content:"";position:absolute;inset:0;background:url(assets/cloth.webp) no-repeat 0 var(--fold)/200% 300%}
+.stack i:before,.stack i:after{content:"";position:absolute;inset:0;background:url(assets/cloth.webp?v=13) no-repeat 0 var(--fold)/200% 300%}
 .stack i:after{background-position-x:100%;opacity:0;transition:opacity .34s}
 .orders .stack:first-child i:nth-child(n+11),
 :is(.orders,.faster) .stack:nth-child(2) i:nth-child(n+13){
@@ -153,16 +166,22 @@ h1 span{color:var(--accent)}
 }
 .faster .stack:first-child i:nth-child(n+11):after,
 .many .stack:nth-child(2) i:nth-child(n+13):after,
-.unsold .stack i:nth-child(n+13):after{opacity:1}
-.demand{position:absolute;width:100%;bottom:calc(var(--order)*var(--pitch) + var(--fold-depth));display:flex;align-items:center;gap:.8cqw;transform:translateY(50%);text-align:center;font-size:1.34cqw;color:var(--soft)}
+:is(.unsold,.glut) .stack i:nth-child(n+13):after{opacity:1}
+.demand{position:absolute;width:100%;bottom:calc(var(--order)*var(--pitch));display:flex;align-items:center;justify-content:center;transform:translateY(50%);text-align:center;font-size:1.34cqw;color:var(--soft)}
 .demand b{display:block;font-size:1.5cqw;color:var(--ink)}
-.demand:before,.demand:after{content:"";flex:1;height:max(2px,.17cqw);background:repeating-linear-gradient(90deg,var(--ink) 0 .62cqw,transparent .62cqw 1cqw);box-shadow:0 0 0 .075cqw var(--sheet);background-color:var(--sheet)}
+.demand svg{position:absolute;top:50%;width:17cqw;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.demand svg:first-of-type{left:-1cqw}
+.demand svg:last-of-type{right:-1cqw}
+.demand .edge{stroke:#fffaf0;filter:drop-shadow(0 1px 1px #0009)}
+.orders .demand svg:first-of-type .edge{stroke:var(--ink);filter:none}
 
 /* Ownership is always read across the foot of the screen. */
 .ownership .model{width:43.7cqw;top:4.3cqw;left:2.7cqw}
 .ownership .heading{left:50cqw;top:11.2cqw;width:42cqw;font-size:4.68cqw}
 .ownership .explanation{left:50cqw;top:23.4cqw;width:43cqw;font-size:1.73cqw}
 .ownership .points{gap:.85em}
+.ownership:is(.material,.alienation,.common) .heading{color:var(--red);width:44cqw;font-size:4.7cqw}
+.ownership:is(.material,.alienation,.common) .explanation{top:22.7cqw;font-size:1.65cqw;width:44.5cqw}
 .ownership:is(.workers,.bargain) .heading{width:32cqw}
 .labels,.question{top:44.1cqw;color:var(--soft);font-size:1.38cqw;letter-spacing:-.01em;font-weight:500;line-height:1.4}
 .labels{left:5cqw;width:90cqw;border-top:1px solid var(--rule);padding-top:2cqw;display:flex}
@@ -219,42 +238,38 @@ h1 span{color:var(--accent)}
 .history .caption{right:5cqw;bottom:3.3cqw;font-size:1.18cqw;text-shadow:0 1px 5px #000}
 .history .documentCover{top:11.4cqw;right:13.9cqw;width:25cqw;rotate:5deg;box-shadow:-.12cqw .15cqw #9a8f7f,-.28cqw .33cqw #f7ebd8,-.4cqw .4cqw #897b64,.65cqw 1.1cqw 2.8cqw #0009}
 .history.ussr{background-image:radial-gradient(ellipse at 70% 38%,#543a3060,transparent 52%)}
-.history:is(.soviet,.china) .heading{top:13.1cqw;width:47cqw}
-.history:is(.soviet,.china) .explanation{top:26cqw;width:43cqw;font-size:1.88cqw}
+.history.soviet .heading{top:13.1cqw;width:47cqw}
+.history.soviet .explanation{top:26cqw;width:43cqw;font-size:1.88cqw}
 .history.soviet .exhibit img{object-position:55% 78%}
-.history.china .exhibit img{object-position:55% 50%}
+.history.lower .explanation{top:19cqw}
 
 /* The right-hand household gains one bundle when the rule changes. */
 .allocation{background-image:radial-gradient(ellipse at 73% 50%,#4a403755,transparent 46%)}
 .allocation .heading{width:40cqw;top:12cqw;font-size:4.4cqw}
+.allocation.contribution .heading{color:var(--accent);font-size:5.8cqw}
 .allocation .explanation{top:25.2cqw;width:43.7cqw;font-size:1.82cqw}
-.allocation :is(.single,.family){width:21cqw;top:11.8cqw;filter:drop-shadow(.3cqw .4cqw .35cqw #0006)}
-.single{left:51cqw}
-.family{left:74cqw}
-.shares{left:51cqw;top:32.7cqw;width:44cqw;height:6.95cqw;display:flex;justify-content:space-between}
-.share{position:relative;width:21cqw;filter:drop-shadow(.2cqw .55cqw .55cqw #0006)}
-.share i{position:absolute;left:2cqw;bottom:0;width:17cqw;aspect-ratio:480/132;background:url(assets/cloth.webp) no-repeat 100% 0 / 200% 300%;filter:drop-shadow(0 .15cqw .15cqw #000a)}
-.share i+i{bottom:1.55cqw;left:2.22cqw;background-position-y:50%;transition:opacity .32s,translate .65s var(--curve)}
-.contribution .share i+i{translate:0 -1.6cqw;opacity:0}
+.households{left:50cqw;top:10cqw;width:46cqw;height:30cqw;pointer-events:none}
+.households img{position:absolute;width:59cqw;height:auto;left:-6.5cqw}
+.households img+img{transition:opacity .32s,translate .55s var(--curve)}
+.contribution .households img+img{translate:0 -.85cqw;opacity:0}
 .singleLabel,.familyLabel,.singleAmount,.familyAmount{width:21cqw;text-align:center;left:51cqw;top:41.25cqw;color:var(--soft);font-size:1.42cqw}
 .familyLabel,.familyAmount{left:74cqw}
 .singleAmount,.familyAmount{top:43.65cqw;font-size:2.1cqw;font-weight:600;letter-spacing:-.04em;color:var(--fg)}
 .higher .familyAmount{color:var(--accent)}
 
-/* The same household appears in both phases of the final comparison. */
-.finale :is(.socialism,.communism){width:41cqw;top:10.2cqw}
-.finale .socialism{left:5cqw}
-.finale .communism{left:54cqw}
-.finale h2{margin:0;font:610 4.6cqw/1.05 Instrument;letter-spacing:-.05em}
-.finale h2+span{display:block;color:var(--soft);font-size:1.55cqw;margin-top:.38cqw}
-.finale .example{height:17.2cqw;display:flex;align-items:flex-end;justify-content:center;gap:1cqw;padding-bottom:1cqw}
-.finale .example img{width:15.5cqw;height:auto;filter:drop-shadow(.1cqw .38cqw .3cqw #4b33183a)}
-.finale .share{width:17cqw;bottom:1.1cqw;filter:drop-shadow(.2cqw .2cqw .25cqw #4b33183a)}
-.finale .share i{left:0}
-.finale .points{margin-top:1.2cqw;font-size:1.63cqw;gap:1.05em;line-height:1.32}
-.finale b{color:var(--accent)}
-.ownershipNote{left:5cqw;bottom:4cqw;color:var(--soft);font-size:1.38cqw}
-.ownershipNote span{display:flex;align-items:center;gap:.65em}
+/* Use the same family and align both phases by topic. */
+.comparison{left:5cqw;right:5cqw;top:8.3cqw}
+.comparison table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;font-size:1.53cqw;line-height:1.2}
+.comparison :is(th,td){padding:0 2cqw 0 0;vertical-align:middle}
+.comparison tr>:first-child{width:19cqw}
+.comparison thead th{position:relative;vertical-align:top;height:16cqw}
+.comparison h2{font-size:3.85cqw;line-height:1.05;font-weight:605;letter-spacing:-.05em}
+.comparison thead span{display:block;color:var(--soft);font-size:1.36cqw;font-weight:500;margin-top:.32cqw}
+.comparison thead img{position:absolute;height:auto;width:23cqw;left:-3.8cqw;top:4.85cqw}
+.comparison tbody th{color:var(--soft);font-weight:550;font-size:1.4cqw}
+.comparison tbody :is(td,th){padding-block:.705cqw}
+.comparison tbody tr:nth-child(3) td{color:var(--accent);font-weight:655}
+.comparison tbody tr:nth-child(4) td{font-weight:575}
 /* Transport stays out of the stage, including on print. */
 #controls:not([hidden]){
  display:flex;align-items:center;gap:3px;position:fixed;left:50%;transform:translateX(-50%);

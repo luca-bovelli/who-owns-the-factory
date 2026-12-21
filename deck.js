@@ -45,16 +45,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const mounted=new Map();
 const ease='cubic-bezier(.22,.74,.19,1)';
 const find=state=>slides.findIndex(s=>s.state===state);
-const topicIcons={day:'clock-3',twelve:'coins',orders:'cog',many:'store',jobs:'clock-3',control:'factory',cooperative:'users-round',owen:'book-open',
-  lower:'megaphone',workers:'vote'};
+const topicIcons={material:'factory',day:'clock-3',twelve:'coins',orders:'cog',many:'store',jobs:'clock-3',control:'factory',cooperative:'users-round',owen:'book-open',
+  common:'factory',higher:'shirt',contribution:'scale',lower:'megaphone',workers:'vote'};
 const chapters=[
   {start:'opening',label:'Political economy'},
-  {start:'day',label:'Marx and capitalism',tabs:[
-    ['day','Working hours'],['twelve','Surplus value'],['orders','Productivity'],['many','Competition']]},
+  {start:'material',label:'Marxism',tabs:[
+    ['material','Ownership'],['day','Working hours'],['twelve','Surplus value'],['orders','Productivity'],['many','Competition']]},
   {start:'jobs',label:'Ownership and control',tabs:[
     ['jobs','Staffing'],['control','Private ownership'],['cooperative','The cooperative'],['owen','Early socialists']]},
-  {start:'method',label:'Political change'},
-  {start:'lower',label:'Political change',tabs:[
+  {start:'common',label:'Communism',tabs:[
+    ['common','Common ownership'],['higher','By need'],['contribution','By contribution']]},
+  {start:'method',label:'Paths to communism'},
+  {start:'lower',label:'Paths to communism',tabs:[
     ['lower','Revolution'],['workers','Reform']]},
   {start:'all',label:'Marx’s two phases in Lenin’s terms'}
 ];
@@ -62,11 +64,11 @@ function chapter(i){
   return chapters.filter(c=>find(c.start)<=i).at(-1);
 }
 function pieces(i) {
-  const s=slides[i], group=chapter(i);
+  const s=slides[i], group=s.scene==='section'?null:chapter(i);
   const items=[];
   function add(id, style, text, tag='div') { items.push({id,style,text,tag}) }
-  add('mast','mast','<svg aria-hidden="true" viewBox="0 0 40 24"><path fill="currentColor" d="M0 13 12 3v21H0zm14 0L26 3v21H14zm14 0L40 3v21H28z"/></svg>'+group.label);
-  if(group.tabs) {
+  if(group)add('mast','mast','<svg aria-hidden="true" viewBox="0 0 40 24"><path fill="currentColor" d="M0 13 12 3v21H0zm14 0L26 3v21H14zm14 0L40 3v21H28z"/></svg>'+group.label);
+  if(group?.tabs) {
     add('nav','context',group.tabs.map(([key,label])=>
       `<button data-go="${key}">${icon(topicIcons[key])}<span>${label}</span></button>`).join('')+'<i></i>','nav');
   }
@@ -92,7 +94,7 @@ function make(item) {
 function setScene(el,i) {
   const s=slides[i];
   el.className='screen '+s.scene+' '+s.state;
-  el.dataset.tone=['method','lower','contribution','higher','ussr','soviet','china'].includes(s.state)
+  el.dataset.tone=['method','lower','contribution','higher','ussr','soviet'].includes(s.state)
     ?'dark':s.state==='owen'?'parchment':'ivory';
   el.setAttribute('aria-label',`${i+1} of ${n}. ${s.title}`);
   el.setAttribute('aria-roledescription','slide');
@@ -149,7 +151,7 @@ function reconcile(i,previous) {
   markTab(surface,i);
   if(animate){
     for(const el of entering) {
-      const photo=el.matches('.exhibit,.model,.rival,.yarn,.hours');
+      const photo=el.matches('.exhibit,.model,.rival,.households,.hours,.cloth');
       const delay=photo?0:el.matches('.heading,.context,.mast')?115:185;
       const a=el.animate([
         {opacity:0,translate:'0 '+(photo?0:(back?-7:7))+'px'},
@@ -269,7 +271,7 @@ function drawer(type){
     html='<button data-action="presenter" class="feature">Open presenter window ↗</button>'+notes(current);
   }else{
     title='Keyboard shortcuts';
-    html=[['Next slide','→ / Space / Page Down'],['Previous slide','← / Page Up'],['First or last slide','Home / End'],['Skip Soviet and Chinese cases','S'],['Floating toolbar','C'],['Slide index','I'],['Notes and sources','N'],['Presenter window','P'],['Fullscreen','F'],['Shortcuts','?'],['Close panel','Esc']].map(([label,key])=>`<div class="shortcut">${label}<kbd>${key}</kbd></div>`).join('')+'<h3>Touch</h3><p>Click a black margin for controls. Tap or click the slide to advance. Swipe left or right to change slides.</p>';
+    html=[['Next slide','→ / Space / Page Down'],['Previous slide','← / Page Up'],['First or last slide','Home / End'],['Skip Soviet example','S'],['Floating toolbar','C'],['Slide index','I'],['Notes and sources','N'],['Presenter window','P'],['Fullscreen','F'],['Shortcuts','?'],['Close panel','Esc']].map(([label,key])=>`<div class="shortcut">${label}<kbd>${key}</kbd></div>`).join('')+'<h3>Touch</h3><p>Click a black margin for controls. Tap or click the slide to advance. Swipe left or right to change slides.</p>';
   }
   inside.innerHTML=`<div class="drawer-head"><h2 id="panelTitle">${title}</h2><button data-action="dismiss" aria-label="Close">×</button></div>${html}`;
   panel.dataset.type=type;
