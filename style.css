@@ -55,22 +55,11 @@ h1{font-size:7.34cqw;line-height:1.015;letter-spacing:-.056em}
 h1 span{color:var(--accent)}
 .cover p{margin-top:3.2cqw;color:var(--soft);font-size:1.88cqw;line-height:1.33;letter-spacing:-.024em}
 
-/* The three section openers use the same cut-paper composition. */
-.screen.section{--sheet:#b5300e;color:#fff9ed;background-image:linear-gradient(112deg,#9f2407,#d44113)}
-.section .exhibit{bottom:0;right:0;width:100%;height:auto;z-index:-1}
-.section .exhibit img{height:auto}
-.section .heading,.section .subtitle{left:5cqw}
-.section .heading{font-size:9.4cqw;line-height:1;letter-spacing:-.06em;top:8cqw}
-.section .subtitle{top:19.2cqw;font:italic 440 3.65cqw/1.1 var(--serif);letter-spacing:-.028em}
-.marxism .exhibit{width:45cqw;right:4.6cqw}
-.marxism .heading{top:19.5cqw;font-size:11.2cqw}
-.marxism .subtitle{top:32.6cqw}
-.communism .exhibit{bottom:-16cqw;right:-8cqw;width:114cqw}
-.communism .heading{top:6.4cqw}
-.communism .subtitle{top:17.5cqw}
-.paths .heading{font-size:8.45cqw}
-.paths .subtitle{top:18.3cqw}
-.paths .exhibit{bottom:-13.6cqw}
+/* Center each chapter title and subtitle as a single unit. */
+.screen.section{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.55cqw;text-align:center}
+.section .heading,.section .subtitle{position:static}
+.section .heading{font-size:7.34cqw;letter-spacing:-.056em;line-height:1.015;padding:0}
+.section .subtitle{font-size:2.2cqw;font-weight:500;color:var(--accent)}
 
 /* The dial is shared across the four stages of the working-day dispute. */
 .hours{width:45.7cqw;left:27.15cqw;top:8.03cqw;filter:drop-shadow(.18cqw .55cqw .35cqw #2b150c40) drop-shadow(.8cqw 1.8cqw 1.6cqw #341e102e)}

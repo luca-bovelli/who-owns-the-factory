@@ -40,8 +40,8 @@ const wages = {
   ...shift, firstHalf:'Day’s wage<b>6 h</b>'
 };
 const work = 'Marxism';
-function section(title,state,subtitle,art,alt,cues,refs) {
-  slide(title,title,'section',state,{exhibit:picture(art,alt),subtitle},cues,refs);
+function section(title,state,subtitle,cues,refs) {
+  slide(title,title,'section',state,{subtitle},cues,refs);
 }
 
 slide('Political economy','Who owns the factory?', 'cover','opening',{
@@ -52,7 +52,7 @@ slide('Political economy','Who owns the factory?', 'cover','opening',{
   'We’ll follow ten weavers through that decision. Socialists asked who should own the factory. Marx also asked how people would share its output under communism. We’ll start with what the weavers can change while the mill is still private.'
 ], 'marx social');
 
-section(work,'marxism','Ideological backbone','marx','Karl Marx in 1875',[
+section(work,'marxism','Ideological backbone',[
   'Marxism is a way of explaining how capitalism works and why people fight over its rules. Start with the difference between owning a loom and needing a job at one.'
 ], 'marx manifesto');
 
@@ -275,7 +275,7 @@ slide(change,'Socialism before Marx','ownership','owen',{
 ], 'harmony owen marx social');
 
 const phases='Communism';
-section(phases,'communism','Marx’s ideal','works','Industrial mills in Pittsburgh',[
+section(phases,'communism','Marx’s ideal',[
   'First picture the goal Marx described. Then we can ask what might stand in the way of reaching it.'
 ], 'gotha property engels');
 
@@ -325,7 +325,7 @@ slide(phases,'Socialism','allocation','contribution',{
 ], 'gotha lenin');
 
 const paths='Paths to communism';
-section(paths,'paths','Revolution and reform','crowd','Industrial workers around 1900',[
+section(paths,'paths','Revolution and reform',[
   'Marx described what common ownership might make possible. How could workers actually gain control of industry? Socialists disagreed about the means, and some also revised the goal.'
 ], 'ed rosa transition lenin');
 
