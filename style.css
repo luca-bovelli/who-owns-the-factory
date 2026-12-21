@@ -63,23 +63,28 @@ h1 span{color:var(--accent)}
 /* The dial is shared across the four stages of the working-day dispute. */
 .hours{width:45.7cqw;left:27.15cqw;top:8.03cqw;filter:drop-shadow(.18cqw .55cqw .35cqw #2b150c40) drop-shadow(.8cqw 1.8cqw 1.6cqw #341e102e)}
 .dial,.readout{position:absolute;inset:0;width:100%;height:100%;font-variant-numeric:tabular-nums}
-.dial text{font:620 50px Instrument;text-anchor:middle;dominant-baseline:central;fill:#272621;letter-spacing:-.03em}
-.dial circle{transition:stroke-dasharray .86s var(--curve),stroke-dashoffset .86s var(--curve)}
-.dial .empty{stroke:#2d241d1b}
-.dial .earned{stroke:#272622;stroke-dasharray:12 12}
-.dial .surplus{stroke:#e1390d;stroke-dasharray:0 12;stroke-dashoffset:-12}
-.dial .notch{stroke:#eeeae2;stroke-dasharray:.038 .962;stroke-dashoffset:.019}
-.conflict .earned{stroke-dasharray:10 12}
-.conflict .surplus{stroke-dasharray:2 12;stroke-dashoffset:-10}
-:is(.twelve,.ten) .earned{stroke-dasharray:6 12}
-.twelve .surplus{stroke-dasharray:6 12;stroke-dashoffset:-6}
-.ten .surplus{stroke-dasharray:4 12;stroke-dashoffset:-6}
-.readout{display:grid;place-items:center}
-.readout strong{position:absolute;top:47.55%;transform:translateY(-50%);line-height:1;font-size:7.15cqw;letter-spacing:-.047em;font-weight:600;transition:opacity .32s,translate .6s var(--curve)}
+/* Both hands and both sectors use the same hour boundaries and timing. */
+@property --start{syntax:"<number>";inherits:true;initial-value:12}
+@property --finish{syntax:"<number>";inherits:true;initial-value:12}
+.hours{--start:12;--finish:12;--sweep:.86s var(--curve);transition:--start var(--sweep),--finish var(--sweep)}
+.conflict .hours{--start:10}
+:is(.twelve,.ten) .hours{--start:6}
+.ten .hours{--finish:10}
+.dial .marks path{stroke:#faf7ed}
+.dial text{font:610 50px Instrument;text-anchor:middle;dominant-baseline:central;fill:#faf7ed;letter-spacing:-.03em}
+.dial .earned{stroke:#262623;stroke-dasharray:calc(var(--start)*1px) 12}
+.dial .surplus{stroke:#d8390e;stroke-dasharray:calc((var(--finish) - var(--start))*1px) 12;stroke-dashoffset:calc(var(--start)*-1px)}
+.hand,.pin{filter:drop-shadow(3px 5px 5px #09070380)}
+.hand{transform-origin:50% 50%}
+.hand.start{transform:rotate(calc(var(--start)*30deg))}
+.hand.finish{transform:rotate(calc(var(--finish)*30deg))}
+.hours:after{content:"";position:absolute;inset:13.2%;border-radius:50%;box-shadow:inset .16cqw .38cqw .9cqw #0d090558;background:linear-gradient(145deg,#fff1,transparent 58%,#0001);pointer-events:none}
+.readout{display:grid;place-items:center;color:#faf7ed;left:15%}
+.readout strong{position:absolute;top:48.2%;transform:translateY(-50%);line-height:1;font-size:3.85cqw;letter-spacing:-.047em;font-weight:600;transition:opacity .32s,translate .6s var(--curve)}
 .readout strong+strong{opacity:0;translate:0 .2em}
 .ten .readout strong:first-child{opacity:0;translate:0 -.2em}
 .ten .readout strong+strong{opacity:1;translate:0}
-.readout span{position:absolute;top:56%;text-transform:uppercase;letter-spacing:.17em;font-size:1.07cqw;font-weight:630}
+.readout span{position:absolute;top:53.4%;text-transform:uppercase;letter-spacing:.14em;font-size:.95cqw;font-weight:570}
 .mill .heading{left:5cqw;top:17.2cqw;width:23.85cqw;font-size:4.49cqw;line-height:1.01;text-wrap:balance}
 .mill .heading span{white-space:nowrap}
 .mill:is(.day,.ten) .heading{text-wrap:initial;width:24.25cqw}

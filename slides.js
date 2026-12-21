@@ -16,19 +16,31 @@ const bullets = (...points) =>
 const answer = (...points) => ({explanation:bullets(...points)});
 const label = (name,text) => `<span>${icon(name)}${text}</span>`;
 
-// One SVG unit of path length is one hour. All markings share the
-// straight-on camera and the physical dial’s centre.
-const tickNumbers=Array.from({length:12},(_,i)=>{
-  const t=i*Math.PI/6;
-  return `<text x="${500+295*Math.sin(t)}" y="${500-295*Math.cos(t)}">${i||12}</text>`;
+// The face reaches the inner bezel. One path-length unit equals one hour.
+const clockMarks=Array.from({length:60},(_,i)=>{
+  const hour=i%5===0, t=i*Math.PI/30;
+  const tick=`<path transform="rotate(${i*6} 500 500)" d="M500 147v${hour?24:11}" stroke-width="${hour?6:2.5}"/>`;
+  if(!hour)return tick;
+  return tick+`<text x="${500+288*Math.sin(t)}" y="${500-288*Math.cos(t)}">${i/5||12}</text>`;
 }).join('');
+const clockHand=side=>`<g class="hand ${side}">
+  <path d="M486 500 491 269 500 242 509 269 514 500Z" fill="#faf7ec" stroke="#27251f" stroke-width="2"/>
+  <path d="M500 245 508 269 513 500H500Z" fill="#c6c5bd"/>
+</g>`;
 const shift = {
   hours:studio('clock','A twelve-hour shift, divided into hours worked')+
     `<svg class="dial" viewBox="0 0 1000 1000" aria-hidden="true">
-      ${tickNumbers}
-      <g transform="rotate(-90 500 500)" fill="none" stroke-width="57">
-        ${['empty','earned','surplus','notch'].map(name=>
-          `<circle class="${name}" cx="500" cy="500" r="209" pathLength="12"/>`).join('')}
+      <circle cx="500" cy="500" r="368" fill="#73716b"/>
+      <g transform="rotate(-90 500 500)" fill="none" stroke-width="368">
+        <circle class="earned" cx="500" cy="500" r="184" pathLength="12"/>
+        <circle class="surplus" cx="500" cy="500" r="184" pathLength="12"/>
+      </g>
+      <g class="marks">${clockMarks}</g>
+      ${clockHand('start')}${clockHand('finish')}
+      <g class="pin">
+        <circle cx="500" cy="500" r="28" fill="#22211f" stroke="#dedbd1" stroke-width="5"/>
+        <circle cx="500" cy="500" r="14" fill="#f35a2b"/>
+        <path d="M491 496a10 10 0 0 1 13-5" stroke="#ffb28d" stroke-width="3" fill="none"/>
       </g>
     </svg><div class="readout"><strong>12</strong><strong>10</strong><span>hours</span></div>`
 };
@@ -88,7 +100,7 @@ slide(analysisSection,'The 10-hour day','mill','ten',{
     'Surplus falls from six hours to <b>four</b>',
     'The owner can buy a faster loom to make up the difference')
 },[
-  'The dark half of the dial still covers the first six hours. The red arc shrinks by a third, from six hours to four. This is why a change to the working day can be so contentious.',
+  'The dark half of the dial still covers the first six hours. The red sector shrinks from six hours to four. The two hours in grey now belong to the weavers.',
   'The workers have gained time. The owner still decides what to do with the mill and could buy a machine that produces more cloth per hour.'
 ], 'hours value');
 
