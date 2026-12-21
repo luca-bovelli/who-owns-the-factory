@@ -21,7 +21,7 @@ button:disabled{opacity:.3;cursor:default}
 }
 .screen[data-tone=dark]{--sheet:#191a19;--fg:#fffefa;--rule:#fffefa42;--accent:#ff8359;--soft:#d1cec6}
 .screen[data-tone=parchment]{--sheet:#efdfc2}
-.screen.instant,.screen.instant *,.screen.instant *:before{transition:none!important}
+.screen.instant,.screen.instant *,.screen.instant *:before,.screen.instant *:after{transition:none!important}
 .screen.departing{position:absolute;inset:0;background:transparent;pointer-events:none;transition:none}
 .screen>*{position:absolute}
 .screen img{display:block;width:100%;height:100%;object-fit:cover}
@@ -67,13 +67,16 @@ h1 span{color:var(--accent)}
 @property --start{syntax:"<number>";inherits:true;initial-value:12}
 @property --finish{syntax:"<number>";inherits:true;initial-value:12}
 .hours{--start:12;--finish:12;--sweep:.86s var(--curve);transition:--start var(--sweep),--finish var(--sweep)}
+.mill{--time-off:#73716b}
+.dial .offHours{fill:var(--time-off)}
 .conflict .hours{--start:10}
 :is(.twelve,.ten) .hours{--start:6}
 .ten .hours{--finish:10}
 .dial .marks path{stroke:#faf7ed}
 .dial text{font:610 50px Instrument;text-anchor:middle;dominant-baseline:central;fill:#faf7ed;letter-spacing:-.03em}
 .dial .earned{stroke:#262623;stroke-dasharray:calc(var(--start)*1px) 12}
-.dial .surplus{stroke:#d8390e;stroke-dasharray:calc((var(--finish) - var(--start))*1px) 12;stroke-dashoffset:calc(var(--start)*-1px)}
+.dial .surplus{stroke:#d8390e;stroke-dasharray:calc((var(--finish) - var(--start))*1px) 12;stroke-dashoffset:calc(var(--start)*-1px);transition:stroke .38s}
+:is(.day,.conflict) .dial .surplus{stroke:var(--time-off)}
 /* The atlas holds 19 Blender exposures, one per 10 degrees from 6 to 12.
    Rotate continuously, blending neighbouring exposures under a fixed light. */
 .movement,.hand{position:absolute;inset:0}
@@ -107,31 +110,53 @@ h1 span{color:var(--accent)}
 .mill .points{gap:1.45em}
 .firstHalf,.secondHalf{left:5cqw;width:19.8cqw;top:33.15cqw;display:flex;align-items:center;font-size:1.55cqw;gap:.65em;font-weight:520}
 .secondHalf{top:36.55cqw;color:var(--accent)}
+.conflict .secondHalf{color:#565550}
+.conflict .secondHalf:before{background:var(--time-off)}
 .firstHalf b,.secondHalf b{margin-left:auto;font-variant-numeric:tabular-nums}
 .firstHalf:before,.secondHalf:before{content:"";height:.76em;width:.76em;background:currentColor}
-/* Each section of cloth represents ten metres. Both mills keep the same scale. */
+/* Two mills, facing one shared daily order level. */
 .production .heading{left:5cqw;top:9.4cqw;width:42cqw;font-size:4.15cqw}
 .production .explanation{left:53cqw;top:9.6cqw;width:42cqw;font-size:1.56cqw}
 .production .points{gap:.65em}
-.production .model,.rival{left:14.5cqw;top:22.15cqw;width:23cqw}
+.production .model,.rival{left:3.75cqw;top:23.65cqw;width:23.5cqw}
 .production .model,.ownership .model{transition:width .65s var(--curve),top .65s var(--curve),left .65s var(--curve)}
-.rival{left:62.5cqw}
-.cloth{left:5cqw;top:48.6cqw;width:90cqw;display:grid;grid-template-columns:1fr 1fr;gap:6cqw}
-.ourOutput,.theirOutput,.ourMill,.theirMill{top:45.25cqw;font-size:1.65cqw;font-weight:570;font-variant-numeric:tabular-nums}
-.ourMill{left:5cqw}
-.theirMill{left:53cqw}
-.ourOutput{right:53cqw}
-.theirOutput{right:5cqw}
-.bolt{height:2.35cqw;background:#e4e0d7;position:relative}
-.bolt i,.bolt:after{position:absolute;inset:0}
-.bolt i{background:linear-gradient(to right,#2d2b27 80%,#ca3b10 80%);
-  clip-path:inset(0 0 0 0);transition:clip-path .75s var(--curve)}
-.bolt i:after{content:"";position:absolute;inset:0;opacity:.29;
-  background:repeating-linear-gradient(45deg,#0006 0 1px,#fff6 1px 2px,transparent 2px 4px)}
-.bolt:after{content:"";background:linear-gradient(90deg,transparent 94%,var(--sheet) 94%) left/ calc(100% / 15) 100%}
-.orders .cloth>div:first-child i{clip-path:inset(0 33.3333% 0 0)}
-:is(.orders,.faster) .cloth>div:last-child i{clip-path:inset(0 20% 0 0)}
-.unsold :is(.ourOutput,.theirOutput){color:var(--accent)}
+.rival{left:72.75cqw}
+.ourOutput,.theirOutput,.ourMill,.theirMill,.scaleKey{top:47cqw;font-size:1.8cqw;line-height:1.15;font-weight:590;text-align:center;font-variant-numeric:tabular-nums}
+.ourMill,.theirMill{width:23.5cqw}
+.ourMill{left:3.75cqw}
+.theirMill{right:3.75cqw}
+.ourOutput,.theirOutput{width:15cqw}
+.ourOutput{left:27.5cqw}
+.theirOutput{right:27.5cqw}
+.production em{display:block;font:560 1.49cqw/1.6 Instrument;color:var(--accent)}
+.scaleKey{width:14cqw;left:43cqw;top:47.35cqw;font-size:1.29cqw;color:var(--soft);font-weight:500}
+.cloth{--pitch:1.25cqw;--order:12;--fold-depth:1.08cqw;left:27.5cqw;bottom:12.05cqw;width:45cqw;height:21.5cqw;pointer-events:none}
+.stack{position:absolute;bottom:0;left:.6cqw;width:13.8cqw;filter:drop-shadow(.18cqw .38cqw .42cqw #41281326)}
+.stack:nth-child(2){left:auto;right:.6cqw;transform:scaleX(-1)}
+.stack:before{content:"";position:absolute;inset:-1.22cqw 1cqw -.15cqw;border-radius:50%;background:#3a261673;filter:blur(.5cqw)}
+/* The atlas contains three folds of the same cloth, each in charcoal and red. */
+.stack i{position:absolute;left:0;bottom:calc(var(--level)*var(--pitch) + var(--lift,0cqw) - .81cqw);width:100%;aspect-ratio:480/132;
+  transform:skewY(-3.5deg);
+  --fold:0%;--delay:max(0ms,calc((var(--level) - 10)*64ms));
+  filter:drop-shadow(0 .19cqw .13cqw #1b100b66);
+  transition:opacity .26s var(--delay),translate .46s var(--curve) var(--delay)}
+.stack i:nth-child(3n+2){--fold:50%;left:.14cqw}
+.stack i:nth-child(3n){--fold:100%;left:-.09cqw}
+.stack i:nth-child(5n){left:-.21cqw}
+/* Leave the top surface of bundle 12 below the rule, even at full output. */
+.stack i:nth-child(n+13){--lift:var(--fold-depth)}
+.stack i:before,.stack i:after{content:"";position:absolute;inset:0;background:url(assets/cloth.webp) no-repeat 0 var(--fold)/200% 300%}
+.stack i:after{background-position-x:100%;opacity:0;transition:opacity .34s}
+.orders .stack:first-child i:nth-child(n+11),
+:is(.orders,.faster) .stack:nth-child(2) i:nth-child(n+13){
+  opacity:0;translate:0 -1.6cqw;--delay:calc((14 - var(--level))*47ms)
+}
+.faster .stack:first-child i:nth-child(n+11):after,
+.many .stack:nth-child(2) i:nth-child(n+13):after,
+.unsold .stack i:nth-child(n+13):after{opacity:1}
+.demand{position:absolute;width:100%;bottom:calc(var(--order)*var(--pitch) + var(--fold-depth));display:flex;align-items:center;gap:.8cqw;transform:translateY(50%);text-align:center;font-size:1.34cqw;color:var(--soft)}
+.demand b{display:block;font-size:1.5cqw;color:var(--ink)}
+.demand:before,.demand:after{content:"";flex:1;height:max(2px,.17cqw);background:repeating-linear-gradient(90deg,var(--ink) 0 .62cqw,transparent .62cqw 1cqw);box-shadow:0 0 0 .075cqw var(--sheet);background-color:var(--sheet)}
 
 /* Ownership is always read across the foot of the screen. */
 .ownership .model{width:43.7cqw;top:4.3cqw;left:2.7cqw}
@@ -196,21 +221,47 @@ h1 span{color:var(--accent)}
 .right{left:55cqw}
 .debate .points{gap:.62em}
 
-/* In the historical sequence the three questions keep their columns.
-   The two systems are the rows, with room for a panoramic photograph above. */
-.comparison .exhibit{top:0;right:0;height:33.9cqw;width:74cqw;z-index:-1}
-.comparison .exhibit img{object-position:center 27%}
-.comparison .exhibit:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191a19 0%,#191a19ec 23%,#191a1912 70%),linear-gradient(0deg,#191a19,transparent 32%,#191a1915 58%,#191a19d0 91%,#191a19 100%)}
-.comparison:is(.lower,.higher,.ussr) .exhibit{width:65cqw}
-.comparison:is(.lower,.higher,.ussr) .exhibit img{object-position:0 40%;width:79%;margin-left:auto}
-.comparison:is(.lower,.higher,.ussr) .exhibit:after{background:linear-gradient(90deg,#191a19 21%,#191a1960 46%,transparent 75%),linear-gradient(0deg,#191a19,transparent 34%,#191a191c 58%,#191a19d0 91%,#191a19 100%)}
-.soviet .exhibit{width:60cqw}
-.soviet .exhibit img{object-position:center 65%}
+/* Revolution follows one proposal from theory to the historical record. */
+.history .heading,.allocation .heading{left:5cqw;top:10.4cqw;width:49cqw;font-size:4.48cqw}
+.history .explanation,.allocation .explanation{left:5cqw;top:23cqw;width:43cqw;font-size:1.75cqw;line-height:1.32}
+.history .points,.allocation .points{gap:.9em}
+.history .exhibit{inset:0 0 0 auto;width:61%;z-index:-1}
+.history .exhibit:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#191a19,#191a19e8 11%,transparent 53%),linear-gradient(0deg,#191a19db,transparent 23%,transparent 70%,#191a19e6)}
+.history.lower .exhibit{width:53%}
+.lower .exhibit img{object-position:25% 44%}
+.lower .exhibit:after{background:linear-gradient(90deg,#191a19,transparent 42%),linear-gradient(0deg,#191a19,transparent 40%,transparent 68%,#191a19f2)}
+.history :is(.passage,.caption){position:absolute;bottom:4.6cqw}
+.passage{left:5cqw;width:53cqw;font:italic 440 2.46cqw/1.09 var(--serif);color:var(--accent);letter-spacing:-.02em;text-wrap:pretty}
+.passage small{display:block;color:var(--soft);font:500 1.22cqw Instrument;letter-spacing:0;margin-top:.7cqw}
+.history .caption{right:5cqw;bottom:3.3cqw;font-size:1.18cqw;text-shadow:0 1px 5px #000}
+.history .documentCover{top:11.4cqw;right:13.9cqw;width:25cqw;rotate:5deg;box-shadow:-.12cqw .15cqw #9a8f7f,-.28cqw .33cqw #f7ebd8,-.4cqw .4cqw #897b64,.65cqw 1.1cqw 2.8cqw #0009}
+.history.ussr{background-image:radial-gradient(ellipse at 70% 38%,#543a3060,transparent 52%)}
+.history:is(.soviet,.china) .heading{top:13.1cqw;width:47cqw}
+.history:is(.soviet,.china) .explanation{top:26cqw;width:43cqw;font-size:1.88cqw}
+.history.soviet .exhibit img{object-position:55% 78%}
+.history.china .exhibit img{object-position:55% 50%}
+
+/* The right-hand household gains one bundle when the rule changes. */
+.allocation{background-image:radial-gradient(ellipse at 73% 50%,#4a403755,transparent 46%)}
+.allocation .heading{width:40cqw;top:12cqw;font-size:4.4cqw}
+.allocation .explanation{top:25.2cqw;width:43.7cqw;font-size:1.82cqw}
+.allocation :is(.single,.family){width:21cqw;top:11.8cqw;filter:drop-shadow(.3cqw .4cqw .35cqw #0006)}
+.single{left:51cqw}
+.family{left:74cqw}
+.shares{left:51cqw;top:32.7cqw;width:44cqw;height:6.95cqw;display:flex;justify-content:space-between}
+.share{position:relative;width:21cqw;filter:drop-shadow(.2cqw .55cqw .55cqw #0006)}
+.share i{position:absolute;left:2cqw;bottom:0;width:17cqw;aspect-ratio:480/132;background:url(assets/cloth.webp) no-repeat 100% 0 / 200% 300%;filter:drop-shadow(0 .15cqw .15cqw #000a)}
+.share i+i{bottom:1.55cqw;left:2.22cqw;background-position-y:50%;transition:opacity .32s,translate .65s var(--curve)}
+.contribution .share i+i{translate:0 -1.6cqw;opacity:0}
+.singleLabel,.familyLabel,.singleAmount,.familyAmount{width:21cqw;text-align:center;left:51cqw;top:41.25cqw;color:var(--soft);font-size:1.42cqw}
+.familyLabel,.familyAmount{left:74cqw}
+.singleAmount,.familyAmount{top:43.65cqw;font-size:2.1cqw;font-weight:600;letter-spacing:-.04em;color:var(--fg)}
+.higher .familyAmount{color:var(--accent)}
+
+/* The German policy comparison keeps two explicit approaches side by side. */
 .comparison .heading{top:9.35cqw;left:5cqw;font-size:4.13cqw;width:47.9cqw}
 .intro{top:20.55cqw;left:5cqw;width:46cqw;font-size:1.64cqw;line-height:1.3}
 .intro .points{gap:.62em}
-.comparison:is(.lower,.china,.soviet) .intro{top:17.65cqw}
-.comparison.soviet .heading{width:53cqw}
 .rowNames{left:5cqw;top:32.3cqw;width:90cqw;display:grid;grid-template-columns:repeat(4,1fr);height:4.6cqw;align-items:center;color:var(--soft);font-size:1.43cqw;font-weight:510;border-bottom:1px solid var(--rule)}
 .rowNames span{display:flex;align-items:center;gap:.7em}
 .rowNames span:first-child{grid-column:2}
@@ -223,7 +274,7 @@ h1 span{color:var(--accent)}
 .leftOwner,.rightOwner{left:27.5cqw}
 .leftGoods,.rightGoods{left:50cqw}
 .leftState,.rightState{left:72.5cqw;width:22.5cqw}
-:is(.higher,.china) .rightName,:is(.lower,.ussr,.soviet) .leftName,.higher .rightGoods,.china .rightGoods,.ussr .leftState,.soviet .leftState,.policy :is(.leftOwner,.rightOwner){color:var(--accent);font-weight:620}
+.policy :is(.leftOwner,.rightOwner){color:var(--accent);font-weight:620}
 .policy .yarn{right:6cqw;width:33cqw;top:3.85cqw}
 .policy .rowNames{border-top:1px solid var(--rule);top:34cqw;height:3.85cqw}
 .policy .heading{width:52cqw}
@@ -294,7 +345,7 @@ body.speaking{overflow:auto;background:var(--paper)}
 .drawer-head h2,.sheet h2{font-family:Instrument,Arial,sans-serif;font-weight:600;line-height:1.16}
 #inside h3,.sheet h3{text-transform:uppercase}
 .speaking #player,#print{display:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @page{size:16in 9in;margin:0}
 @media print{
  body{overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}

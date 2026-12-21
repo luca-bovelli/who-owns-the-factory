@@ -26,7 +26,7 @@ const clockMarks=Array.from({length:60},(_,i)=>{
 const shift = {
   hours:studio('clock','A twelve-hour shift, divided into hours worked')+
     `<svg class="dial" viewBox="0 0 1000 1000" aria-hidden="true">
-      <circle cx="500" cy="500" r="368" fill="#73716b"/>
+      <circle class="offHours" cx="500" cy="500" r="368"/>
       <g transform="rotate(-90 500 500)" fill="none" stroke-width="368">
         <circle class="earned" cx="500" cy="500" r="184" pathLength="12"/>
         <circle class="surplus" cx="500" cy="500" r="184" pathLength="12"/>
@@ -69,7 +69,7 @@ slide(analysisSection,'The last two hours','mill','conflict',{
     '<b>Weavers</b> depend on wages and want those hours at home',
     'For Karl Marx, this was <b>class struggle</b>')
 },[
-  'Marx called the owners of productive capital the bourgeoisie and the wage workers the proletariat. The looms, cotton and building are the means of production. Owning a shirt is different from owning the mill that makes it.',
+  'The two grey hours are the time the weavers want back. Marx called the owners of productive capital the bourgeoisie and the wage workers the proletariat. The looms, cotton and building are the means of production. Owning a shirt is different from owning the mill that makes it.',
   'When weaving moved from homes to expensive mills, control over work shifted. Marx argued that the way people produce goods shapes laws and politics. This is historical materialism.',
   'The dispute over hours is an example of class struggle. And when workers have little say over the work itself or what becomes of their cloth, Marx calls that alienation. Why does the owner care so much about those final hours?'
 ], 'manifesto property base alienation hours');
@@ -97,13 +97,18 @@ slide(analysisSection,'The 10-hour day','mill','ten',{
   'We just measured how the working day is divided in Marx’s theory. Now count actual metres of cloth. A machine can increase output per hour. That alone tells us neither how much new value the labour creates nor what the owner earns.'
 ], 'hours value');
 
-// The scale stays fixed while each mill changes equipment. Capacity becomes
-// actual production only when both mills choose to run the full shift.
+// One folded bundle per ten metres. Both stacks stay mounted as the mills
+// upgrade. The order stays fixed while the highlighted quantities change.
 const market='Cloth production and sales';
+const stack=Array.from({length:15},(_,i)=>
+  `<i style="--level:${i}"></i>`).join('');
 const mills={
   ...factory,rival:studio('rival','The rival mill with a pitched roof and one chimney'),
   ourMill:'Our mill',theirMill:'Rival mill',
-  cloth:'<div class="bolt"><i></i></div>'.repeat(2)
+  cloth:`<div class="stack" aria-hidden="true">${stack}</div>
+    <div class="stack" aria-hidden="true">${stack}</div>
+    <div class="demand"><span>Demand<b>120 m per mill</b></span></div>`,
+  scaleKey:'1 bundle = 10 m'
 };
 slide(market,'The mill is 20 metres short','production','orders',{
   ...mills, ourOutput:'100 m', theirOutput:'120 m',
@@ -112,41 +117,41 @@ slide(market,'The mill is 20 metres short','production','orders',{
     'Our ten weavers each make one metre an hour. In ten hours they make <b>100 metres</b>',
     'If we can’t fill the order, buyers may switch mills')
 },[
-  'These are invented numbers for a daily order, separate from the historical law. Each block below is ten metres. We used to make twelve blocks. Only our mill changed its shift, so the rival can still deliver twelve.',
+  'These are invented numbers for a daily order, separate from the historical law. Each folded bundle is ten metres. We used to make twelve bundles. Only our mill changed its shift, so the rival can still deliver twelve.',
   'Our wage bill is unchanged and we have less cloth to sell. We could hire two more weavers, turn down orders or buy equipment. We’ll follow the equipment option and spell out when it pays.'
 ], 'hours machinery');
 
 slide(market,'Would faster looms pay off?','production','faster',{
-  ...mills, ourOutput:'150 m', theirOutput:'120 m',
+  ...mills, ourOutput:'150 m <em>+50 m</em>', theirOutput:'120 m',
   ...answer(
     'New looms could raise output from 10 to <b>15 metres an hour</b>',
-    'That covers our order with <b>30 metres to spare</b>',
+    'Of the <b>50 extra metres</b>, 20 fill the gap in our order. We need buyers for the other 30',
     'The owner buys the looms, expecting the extra sales to more than cover the cost')
 },[
-  'At ten hours, the same ten people could now weave 150 metres. That is capacity. We still need buyers. Even getting back to 120 would mean selling 20 metres more than we can make today.',
+  'All five red bundles are new capacity. Two bring us up to the demand line and three go beyond it. We have yet to make or sell that extra cloth.',
   'The owner weighs the expected revenue against financing, maintenance, extra cotton and energy, and compares the alternatives. Suppose the new looms are cheap enough to lower cost per metre even after those expenses.',
   'The mill can now offer a lower price and still make money. Where might the extra orders come from?'
 ], 'machinery value');
 
 slide(market,'The rival matches our price','production','many',{
-  ...mills, ourOutput:'150 m', theirOutput:'150 m',
+  ...mills, ourOutput:'150 m', theirOutput:'150 m <em>+30 m</em>',
   ...answer(
     'Lower costs let us <b>charge less</b> per metre',
     'We could sell the extra 30 metres to customers who used to buy from the rival',
     'To keep them, the rival buys the same looms. Both mills can now make <b>150 metres a day</b>')
 },[
-  'Buyers can switch because the cloth is interchangeable. One mill can grow at the other’s expense. If the rival matches our price, we lose that advantage.',
+  'The rival started at 120 metres. Its three new bundles bring it to the same 150 as us. Buyers can switch because the cloth is interchangeable. If the rival matches our price, we lose that advantage.',
   'Suppose it also runs ten weavers for ten hours. Each mill can now make 150 metres. Both could gain sales if lower prices attract enough new demand. What happens if they don’t?'
 ], 'machinery manifesto');
 
 slide(market,'60 metres of unsold cloth','production','unsold',{
-  ...mills, ourOutput:'120 m sold · 30 m unsold', theirOutput:'120 m sold · 30 m unsold',
+  ...mills, ourOutput:'120 m sold <em>30 m unsold</em>', theirOutput:'120 m sold <em>30 m unsold</em>',
   ...answer(
     'Both owners expect sales to rise at the lower price. Each mill makes <b>150 metres</b>',
     'Buyers still order only 120 metres from each',
     'Marx called this <b>overproduction</b>. The mills made more than they can sell at a profit')
 },[
-  'Suppose each owner decides how much to weave before knowing how many new orders will arrive. At the price they planned on, customers buy 240 metres. If demand had grown to 300, there would be no unsold cloth.',
+  'Now both mills have actually made the cloth. The three bundles above each demand line remain unsold. At the price the owners planned on, customers buy 240 metres. If demand had grown to 300, there would be no unsold cloth.',
   'Marx meant production beyond what can be sold profitably. People might still need shirts. Imagine a further price cut would lose money, there are no new buyers, and storage costs money. Both mills decide to make only what they can sell tomorrow.',
   'Repeated losses could force weaker mills to close or sell to larger firms. Marx expected concentrated ownership and shared working conditions to encourage workers to organize. We can examine who makes the next decision even if both firms survive.'
 ], 'manifesto capital machinery');
@@ -230,82 +235,92 @@ slide(change,'Revolution or reform?','debate','method',{
 ], 'rosa ed lenin transition');
 
 const phases='Socialism and communism';
-const phaseLabels = { rowNames: label('factory','Ownership')+label('shirt','Getting a shirt')+label('landmark','The state') };
-const lower = {
+// Follow the same decision from ownership to distribution. The two
+// households and the first bundle in each stay in place as the rule changes.
+slide(phases,'Who takes over the mills?','history','lower',{
   exhibit:picture('speech','Lenin addressing a crowd in Moscow, 1920'),
-  ...phaseLabels, leftName:'Socialism', leftOwner:'Society as a whole',
-  leftGoods:'A share based on work',
-  leftState:'Enforces distribution rules'
-};
-const higher = {
-  rightName:'Communism', rightOwner:'Society as a whole',
-  rightGoods:'Free when you need one',
-  rightState:'Withers away as classes disappear'
-};
-slide(phases,'Lenin’s idea of socialism','comparison','lower',{
-  ...lower, rightName:'Capitalism',rightOwner:'Private shareholders',
-  rightGoods:'Buy it with wages', rightState:'Protects private ownership',
-  intro:bullets(
-    'Marx described two phases of common ownership',
-    'Lenin called the first phase <b>socialism</b>. People receive goods according to their work'),
+  ...answer(
+    'Our cooperative needed an owner willing to sell',
+    'Lenin wanted a <b>workers’ state</b> to take control of industry, even if owners refused',
+    'Once the mills belong to everyone, how should people share the cloth?'),
+  passage:'“The means of production belong to the whole of society.”<small>Vladimir Lenin, <i>The State and Revolution</i>, 1917</small>'
 },[
-  'In his 1875 Critique of the Gotha Programme, Marx called both phases communist society. Lenin popularized this use of socialism for the lower phase in The State and Revolution in 1917. Many socialists use the word more broadly.',
-  'Society first sets aside resources for shared needs, including people who cannot work. Marx imagined certificates recording contributions. Later socialist governments used wages and money.',
-  'A person can still own the shirt they wear. Common ownership concerns the mills and equipment.'
-], 'gotha lenin property');
+  'Go back to the ten weavers. Buying one mill together depended on a willing seller and enough money. Lenin expected owners to resist a transfer across the whole economy. He argued that workers would have to seize political power first.',
+  'His proposed workers’ state would prevent a return to private control and organize production. In his account, society as a whole would own the mills. A person could still own a coat.',
+  'Having settled who owns the looms in theory, we still need a rule for dividing what comes off them. Marx described two phases. Lenin gave the first one a familiar name.'
+], 'lenin transition property gotha');
 
-slide(phases,'What changes under communism?','comparison','higher',{
-  ...lower,...higher, intro:bullets(
-    'The mills still belong to everyone',
-    'In Marx’s higher phase, people get what they <b>need</b>, regardless of how much they work')
+const households={
+  single:studio('weaver','One weaver living alone'),
+  family:studio('family','A second weaver with two children'),
+  shares:'<div class="share"><i></i></div><div class="share"><i></i><i></i></div>',
+  singleLabel:'One adult',familyLabel:'One adult, two children'
+};
+slide(phases,'Lenin’s idea of socialism','allocation','contribution',{
+  ...households,
+  ...answer(
+    'Marx described two phases of common ownership. Lenin called the first <b>socialism</b>',
+    'After setting aside goods for shared needs, society divides the rest according to <b>work contributed</b>',
+    'Two weavers do equal work and get equal shares. One has two children to clothe'),
+  singleAmount:'1 bundle',familyAmount:'1 bundle'
 },[
-  'Look at the ownership column. The ownership is identical. Now look at the shirt. Suppose two people have done the same amount of work but one has growing children. Their households need different amounts of clothing.',
-  'Marx wrote, “From each according to his ability, to each according to his needs!” With class divisions gone, a state enforcing one class’s power over another would no longer have a purpose. People would still need to coordinate production.'
+  'In the Critique of the Gotha Programme, Marx called both phases communist society. Lenin popularized this narrower use of socialism. Elsewhere in the talk, socialism refers more broadly to social control of production.',
+  'Marx imagined certificates recording contributions. Society first reserves resources for schools, healthcare and people unable to work. A state still enforces the distribution rule. In our example the weavers use equal claims to obtain cloth.',
+  'Marx himself pointed out that workers with equal claims can have different numbers of children. Suppose the first household needs one bundle and the second needs two. The amounts illustrate that problem. They are not a historical ration.'
+], 'gotha lenin');
+
+slide(phases,'Marx’s idea of communism','allocation','higher',{
+  ...households,
+  ...answer(
+    'In the higher phase, the mills still belong to everyone. Now there’s enough cloth for all',
+    'Each household takes what it <b>needs</b>. The family gets another bundle without working longer',
+    'With no class left to rule over another, Marx expected the state to <b>wither away</b>'),
+  singleAmount:'1 bundle',familyAmount:'2 bundles'
+},[
+  'Keep the work and the households fixed. Once there is enough cloth, entitlement no longer depends on hours worked. The extra bundle is an illustration of need. It is not a fixed allowance for children.',
+  'Marx wrote, “From each according to his ability, to each according to his needs!” The higher phase assumes much more than a change in the supply of cloth. It assumes abundance and the end of class divisions.',
+  'In Marx and Engels’s account the state enforces the rule of one class over another. Without classes that function would disappear. People would still need to coordinate work. What, then, did a country ruled by a Communist Party claim to have achieved?'
 ], 'gotha engels lenin');
 
-slide(phases,'Was the Soviet Union communist?','comparison','ussr',{
-  ...phaseLabels,...higher, exhibit:lower.exhibit, intro:bullets(
-    'A <b>Communist Party</b> led a state it called socialist',
-    'Communism was its goal. No country has reached Marx’s stateless ideal'),
-  leftName:'The Soviet Union',leftOwner:'Mainly the state',
-  leftGoods:'Buy it with wages',
-  leftState:'Party control of the economy'
+slide(phases,'Was the Soviet Union communist?','history','ussr',{
+  documentCover:studio('constitution','Cover of the 1977 Constitution of the Union of Soviet Socialist Republics'),
+  ...answer(
+    'The <b>Communist Party</b> ruled a state it called socialist',
+    'The state owned most industry. People earned wages and bought goods',
+    'Communism was a <b>goal</b>. No country has reached Marx’s classless, stateless society'),
+  passage:'“Developed socialist society is a natural, logical stage on the road to communism.”<small>Constitution of the USSR, 1977, preamble, p. 11</small>'
 },[
-  'Historians often use communist to identify a ruling party. That makes sense when talking about Soviet politics. A different question is whether daily life matched the higher phase Marx described.',
-  'The full name was the Union of Soviet Socialist Republics. Its 1977 constitution treated communism as a goal. Party rule and a society without a state are clearly different things.',
-  'If time is short, skip to the reform argument. Otherwise, ask why the state gained power under a party that said it would eventually disappear.'
+  'Historians often use communist to describe the party in power. The party’s name tells us its political allegiance. The constitution tells us what stage it claimed the country had reached.',
+  'Read the cover. The second S in USSR stands for Socialist. Article 6 names the Communist Party as the leading force, and article 14 links distribution to work. The state still had a central role.',
+  'For the shorter talk, return to reform here. For the historical cases, go back to the mills. When the old owners lost power, did the weavers gain it?'
 ], 'ussr loc gotha lenin');
 
 const cases='The Soviet Union and China';
-const soviet = {
+slide(cases,'Who ran the Soviet mills?','history','soviet',{
   exhibit:picture('dam','Construction of the Dnieper hydroelectric station in 1931'),
-  rowNames:label('factory','Ownership')+label('cog','Production')+label('landmark','Political power'),
-  leftName:'The Soviet Union', leftOwner:'Mainly the state',
-  leftGoods:'Targets set by state planners', leftState:'One ruling party'
-};
-slide(cases,'State power under Stalin','comparison','soviet',{
-  ...soviet, rightName:higher.rightName,rightOwner:higher.rightOwner,
-  rightGoods:'Shared needs guide output',rightState:'No ruling class or coercive state',
-  intro:bullets(
-    'Lenin’s party took power in a largely rural Russia in 1917',
-    'Under Stalin, party officials gained control over <b>jobs, food and investment</b>'),
-
+  ...answer(
+    'Lenin’s party seized power in 1917 in a largely rural Russia',
+    'In 1928, Stalin’s first Five-Year Plan made rapid industrial growth a priority',
+    '<b>State planners</b> gave factory managers production targets. The weavers had no vote on those targets'),
+  caption:'Construction of the Dnieper hydroelectric station, 1931'
 },[
-  'Marx often drew on industrial Britain. Russia had important industrial centres but a largely rural population. Marx and Engels had also considered a Russian route through village communes, conditional on revolution elsewhere.',
-  'Lenin had argued for a disciplined vanguard of professional revolutionaries before 1917. The Bolsheviks seized power amid war. Under Stalin, forced industrialization, collectivization and repression deepened central control.',
-  'The party controlled appointments to key posts through the nomenklatura system. This made officials dependent on the party. Compare this with the expectation that the state would wither away.'
+  'Marx often drew on industrial Britain. Russia had important industrial centres but a largely rural population. Lenin had argued for a disciplined vanguard of professional revolutionaries before 1917.',
+  'Under Stalin, forced industrialization, collectivization and repression concentrated power. The party controlled appointments through the nomenklatura system. Managers had to meet quotas and unions were pressed into raising productivity.',
+  'Back in our mill, the private owner is gone. Unlike the cooperative, the weavers do not elect the people who set the plan. State ownership and worker control can come apart. Could a Communist Party also stay in power while letting private owners return?'
 ], 'russia preface vanguard loc ussr');
-slide(cases,'China’s market reforms','comparison','china',{
-  ...soviet, exhibit:picture('china','Shanghai skyline'), rightName:'China after 1978',rightOwner:'The state and private firms',
-  rightGoods:'Market demand and state policy',rightState:'One ruling party',
-  intro:bullets(
-    'After Mao’s collectivization, Deng Xiaoping opened China to <b>private firms and foreign investment</b>',
-    'The Communist Party kept political control')
+
+slide(cases,'Private firms under Communist Party rule','history','china',{
+  exhibit:picture('china','Shanghai skyline as seen from Huangpu Park in 2016'),
+  ...answer(
+    'In China, Mao’s government collectivized farming and brought industry under state control',
+    'From 1978, reforms under Deng Xiaoping opened the economy to <b>private firms and foreign investment</b>',
+    'A private mill could sell cloth to customers while the Communist Party kept political power'),
+  caption:'Shanghai, 2016'
 },[
   'Mao made peasant mobilization central to the revolution. The Great Leap Forward pushed collectivization to disastrous extremes. The later Cultural Revolution was a separate struggle over politics and authority.',
-  'Reform began in the countryside. Households gained greater control of production. Foreign trade and stock markets later expanded. The state retained control of strategic industries.',
-  'China calls this a socialist market economy. Some analysts call it state capitalism. Compare the rows. One-party rule can persist under very different systems of ownership and exchange.'
-], 'mao great china prc loc');
+  'Reform began in the countryside and expanded over decades. Households gained greater control of production. Foreign trade and stock markets grew. The state retained control of strategic industries. China calls this a socialist market economy.',
+  'Knowing which party governs leaves open who owns the mill, who sets output and whether weavers have a vote. Return to Bernstein’s alternative. What power could the weavers win through elections and bargaining?'
+], 'mao great china prc');
 
 const reform='Reform and ownership';
 slide(reform,'Democratic socialism','ownership','workers',{

@@ -94,7 +94,7 @@ function make(item) {
 function setScene(el,i) {
   const s=slides[i];
   el.className='screen '+s.scene+' '+s.state;
-  el.dataset.tone=['method','lower','higher','ussr','soviet','china','spd','erhard','sweden'].includes(s.state)
+  el.dataset.tone=['method','lower','contribution','higher','ussr','soviet','china','spd','erhard','sweden'].includes(s.state)
     ?'dark':s.state==='owen'?'parchment':'ivory';
   el.setAttribute('aria-label',`${i+1} of ${n}. ${s.title}`);
   el.setAttribute('aria-roledescription','slide');

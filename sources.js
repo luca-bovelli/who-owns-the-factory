@@ -44,7 +44,7 @@ const sources = {
     "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/"
   ],
   "ussr": [
-    "Constitution of the USSR (1977), preamble and articles 1, 6, 10",
+    "Constitution of the USSR (1977), Novosti Press Agency edition, cover, preamble p. 11 and articles 6, 10–11, 14",
     "https://www.marxists.org/history/ussr/government/constitution/1977/constitution-ussr-1977.pdf"
   ],
   "property": [
